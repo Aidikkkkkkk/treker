@@ -23,7 +23,15 @@
                }
             }
          ],
-         "@react-native-community/datetimepicker"
+         [
+            "expo-file-system",
+            {
+               "supportsOpeningDocumentsInPlace": true,
+               "enableFileSharing": true
+            }
+         ],
+         "@react-native-community/datetimepicker",
+         "expo-sharing"
       ],
       "android": {
          "package": "com.anonymous.treker"

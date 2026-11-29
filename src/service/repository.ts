@@ -110,4 +110,11 @@ export class TrekerRepository {
    async changeDataRep(dto: IDtoRepChange) {
       return await this.db.runAsync("UPDATE rep SET reps = ?, weight = ? WHERE id = ?", [dto.reps, dto.weight, dto.id]);
    }
+   closeDbSync() {
+      this.db.execSync("PRAGMA wal_checkpoint(FULL);");
+      return this.db.closeSync();
+   }
+   getDbPath() {
+      return this.db.databasePath;
+   }
 }

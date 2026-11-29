@@ -43,7 +43,6 @@ const SAVE_DELAY = 400;
 let reported = false;
 
 function reportError(message: string, error: unknown) {
-   console.warn(message, error); // в dev-режиме по-прежнему видно в консоли
    if (reported) return;
    reported = true;
    GlobalError.show({
