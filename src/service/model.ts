@@ -1,7 +1,8 @@
 import * as SQLite from "expo-sqlite";
 
+export const DATABASE_NAME = "test9";
 export async function initdb() {
-   const db = await SQLite.openDatabaseAsync("test8");
+   const db = await SQLite.openDatabaseAsync(DATABASE_NAME);
    await db.execAsync(`
       PRAGMA foreign_keys = ON;
       PRAGMA journal_mode = WAL;

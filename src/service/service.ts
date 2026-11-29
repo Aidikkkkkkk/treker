@@ -272,4 +272,11 @@ export class TrekerService {
          this.handleError("Не удалось изменить упражнение в каталоге", error);
       }
    }
+   async serializeDb(): Promise<Uint8Array> {
+      return this.trekerRepository.serializeDb();
+   }
+
+   async restoreDb(bytes: Uint8Array): Promise<void> {
+      return this.trekerRepository.restoreDb(bytes);
+   }
 }

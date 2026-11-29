@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useTreker } from "@/context/TrekerContext";
 import { GlobalError } from "@/components/global/GlobalError";
-import { ServiceError } from "@/service/service";
+import { ServiceError } from "@/service/errorHandler";
 
 interface IUseCrud<T, D, C> {
    getAll: (id?: number) => Promise<T[]>;

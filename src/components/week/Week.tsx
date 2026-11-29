@@ -19,6 +19,7 @@ export default function Week() {
          <ListWeeks items={weeks} onDelete={deleteWeek} onEdit={modal.openEdit} />
          <CustomCreateButton title="+ Новая неделя" onPress={modal.openCreate} />
          <CustomCreateButton title="Темы" onPress={() => router.push("./Theme")} />
+         <CustomCreateButton title="Данные" onPress={() => router.push("./Backup")} />
 
          {modal.editing ? (
             <WeekModal

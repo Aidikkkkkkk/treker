@@ -110,11 +110,16 @@ export class TrekerRepository {
    async changeDataRep(dto: IDtoRepChange) {
       return await this.db.runAsync("UPDATE rep SET reps = ?, weight = ? WHERE id = ?", [dto.reps, dto.weight, dto.id]);
    }
-   closeDbSync() {
-      this.db.execSync("PRAGMA wal_checkpoint(FULL);");
-      return this.db.closeSync();
+   async serializeDb(): Promise<Uint8Array> {
+      return this.db.serializeAsync();
    }
-   getDbPath() {
-      return this.db.databasePath;
+   async restoreDb(bytes: Uint8Array): Promise<void> {
+      const source = await SQLite.deserializeDatabaseAsync(bytes);
+      try {
+         await SQLite.backupDatabaseAsync({ sourceDatabase: source, destDatabase: this.db });
+      } finally {
+         await source.closeAsync();
+      }
+      await this.db.execAsync("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;");
    }
 }

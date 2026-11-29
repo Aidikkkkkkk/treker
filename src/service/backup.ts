@@ -1,39 +1,60 @@
-import { File } from "expo-file-system";
+import { File, Directory, Paths } from "expo-file-system";
 import * as DocumentPicker from "expo-document-picker";
 import { ServiceError } from "./errorHandler";
+import { DATABASE_NAME } from "./model";
 
-export class Backup {
+export class BackupService {
    private handleError(message: string, error: unknown): never {
       throw new ServiceError(message, error instanceof Error ? error.message : String(error));
    }
-   private validateFile(path: string) {
-      const extensions = path.split(".");
-      if (extensions.pop()?.toLowerCase() !== "backup" && extensions[extensions.length - 2].toLowerCase() !== "db")
-         new ServiceError("Расширение файла должно быть db.backup");
-      if (!path) new ServiceError("Файл не найден");
-      return extensions.slice(0, -1).join(".");
+   private validateName(name?: string) {
+      if (!name) throw new ServiceError("Файл не найден");
+      if (!name.toLowerCase().endsWith(".db.backup")) {
+         throw new ServiceError("Расширение файла должно быть db.backup");
+      }
    }
-
    async pickFile() {
       try {
-         const result = await DocumentPicker.getDocumentAsync({ multiple: false });
+         const result = await DocumentPicker.getDocumentAsync({
+            multiple: false,
+            type: "*/*",
+            copyToCacheDirectory: true,
+         });
+         console.log(`result.canceled === ${result.canceled}`);
          if (result.canceled) return;
-         const { uri } = result.assets[0];
-         const validateUri = this.validateFile(uri);
-         const file = new File(validateUri);
-         return file;
+         const asset = result.assets[0];
+         console.log("asset:", JSON.stringify(asset));
+         return new File(asset.uri);
       } catch (error) {
          this.handleError("Не удалось выбрать файл", error);
       }
    }
-   async exportFile(pathFileDb: string) {
-      const validatePathDb = this.validateFile(pathFileDb);
-      const backupFile = new File(`${validatePathDb}.backup`);
-      return backupFile;
+   async exportFile(bytes: Uint8Array): Promise<boolean> {
+      let targetDir: Directory;
+      try {
+         targetDir = await Directory.pickDirectoryAsync();
+      } catch {
+         return false;
+      }
+      try {
+         const backupFile = targetDir.createFile(`${DATABASE_NAME}.db.backup`, "application/octet-stream");
+         backupFile.write(bytes);
+         return true;
+      } catch (error) {
+         this.handleError("Не удалось создать бэкап", error);
+      }
    }
-   async importFile(backupFilePath: string) {
-      const validatePathBackup = this.validateFile(backupFilePath);
-      const backupFile = new File(validatePathBackup);
-      return backupFile;
+   async readBackup(backupFile: File): Promise<Uint8Array> {
+      try {
+         if (!backupFile.exists) throw new Error("Файл бэкапа не найден");
+         const bytes = await backupFile.bytes();
+         const header = String.fromCharCode(...bytes.slice(0, 15));
+         if (header !== "SQLite format 3") {
+            throw new ServiceError("Файл не является резервной копией базы");
+         }
+         return bytes;
+      } catch (error) {
+         this.handleError("Не удалось прочитать бэкап", error);
+      }
    }
 }
