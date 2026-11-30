@@ -1,32 +1,24 @@
-import { File, Directory, Paths } from "expo-file-system";
-import * as DocumentPicker from "expo-document-picker";
+import { File, Directory, PickSingleFileResult, Paths } from "expo-file-system";
 import { ServiceError } from "./errorHandler";
 import { DATABASE_NAME } from "./model";
+interface TempBackupFile {
+   fileName: string;
+   directory: string;
+   cleanup: () => void;
+}
 
 export class BackupService {
    private handleError(message: string, error: unknown): never {
       throw new ServiceError(message, error instanceof Error ? error.message : String(error));
    }
-   private validateName(name?: string) {
-      if (!name) throw new ServiceError("Файл не найден");
-      if (!name.toLowerCase().endsWith(".db.backup")) {
-         throw new ServiceError("Расширение файла должно быть db.backup");
-      }
-   }
-   async pickFile() {
+   async pickFile(): Promise<PickSingleFileResult | undefined> {
       try {
-         const result = await DocumentPicker.getDocumentAsync({
-            multiple: false,
-            type: "*/*",
-            copyToCacheDirectory: true,
-         });
-         console.log(`result.canceled === ${result.canceled}`);
-         if (result.canceled) return;
-         const asset = result.assets[0];
-         console.log("asset:", JSON.stringify(asset));
-         return new File(asset.uri);
+         const file = await File.pickFileAsync();
+         console.log(file);
+         if (!file) return;
+         return file;
       } catch (error) {
-         this.handleError("Не удалось выбрать файл", error);
+         throw new Error("Не удалось выбрать файл");
       }
    }
    async exportFile(bytes: Uint8Array): Promise<boolean> {
@@ -38,23 +30,34 @@ export class BackupService {
       }
       try {
          const backupFile = targetDir.createFile(`${DATABASE_NAME}.db.backup`, "application/octet-stream");
-         backupFile.write(bytes);
+         await backupFile.write(bytes);
          return true;
       } catch (error) {
+         console.error(error, "in exportfile");
          this.handleError("Не удалось создать бэкап", error);
       }
    }
-   async readBackup(backupFile: File): Promise<Uint8Array> {
+
+   async prepareTempBackup(backupFile: PickSingleFileResult): Promise<TempBackupFile | undefined> {
+      if (backupFile.canceled || !backupFile.result) return undefined;
+      const tempFileName = `temp_restore_${Date.now()}.db`;
+      const tempFile = new File(Paths.cache, tempFileName);
       try {
-         if (!backupFile.exists) throw new Error("Файл бэкапа не найден");
-         const bytes = await backupFile.bytes();
-         const header = String.fromCharCode(...bytes.slice(0, 15));
-         if (header !== "SQLite format 3") {
-            throw new ServiceError("Файл не является резервной копией базы");
-         }
-         return bytes;
+         const bytes = await backupFile.result.bytes();
+         await tempFile.write(bytes);
+         return {
+            fileName: tempFileName,
+            directory: Paths.cache.uri,
+            cleanup: () => {
+               if (tempFile.exists) {
+                  tempFile.delete();
+               }
+            },
+         };
       } catch (error) {
-         this.handleError("Не удалось прочитать бэкап", error);
+         if (tempFile.exists) tempFile.delete();
+         console.error(error, "in prepareTempBackup");
+         this.handleError("Не удалось подготовить файл бэкапа", error);
       }
    }
 }

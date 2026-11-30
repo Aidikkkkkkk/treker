@@ -276,7 +276,7 @@ export class TrekerService {
       return this.trekerRepository.serializeDb();
    }
 
-   async restoreDb(bytes: Uint8Array): Promise<void> {
-      return this.trekerRepository.restoreDb(bytes);
+   async restoreDb(fileName: string, directory: string) {
+      return this.trekerRepository.restoreDb(fileName, directory);
    }
 }

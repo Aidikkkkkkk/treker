@@ -113,10 +113,14 @@ export class TrekerRepository {
    async serializeDb(): Promise<Uint8Array> {
       return this.db.serializeAsync();
    }
-   async restoreDb(bytes: Uint8Array): Promise<void> {
-      const source = await SQLite.deserializeDatabaseAsync(bytes);
+   async restoreDb(fileName: string, directory: string): Promise<void> {
+      const source = await SQLite.openDatabaseAsync(fileName, undefined, directory);
       try {
-         await SQLite.backupDatabaseAsync({ sourceDatabase: source, destDatabase: this.db });
+         await this.db.execAsync("PRAGMA journal_mode = DELETE;");
+         await SQLite.backupDatabaseAsync({
+            sourceDatabase: source,
+            destDatabase: this.db,
+         });
       } finally {
          await source.closeAsync();
       }

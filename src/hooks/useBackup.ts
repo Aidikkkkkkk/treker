@@ -6,6 +6,7 @@ import { GlobalError } from "@/components/global/GlobalError";
 export function useBackup() {
    const treker = useTreker();
    const backupService = new BackupService();
+
    function handleError(error: unknown) {
       if (error instanceof ServiceError) {
          GlobalError.show({
@@ -36,11 +37,16 @@ export function useBackup() {
       try {
          const file = await backupService.pickFile();
          if (!file) return "cancelled";
-         const bytes = await backupService.readBackup(file);
-         await treker.restoreDb(bytes);
+         const tempBackup = await backupService.prepareTempBackup(file);
+         if (!tempBackup) return "error";
+         try {
+            await treker.restoreDb(tempBackup.fileName, tempBackup.directory);
+         } finally {
+            tempBackup.cleanup();
+         }
          return "done";
       } catch (error) {
-         handleError(error);
+         console.error(`error in handlerImport === ${error}`);
          return "error";
       }
    }
