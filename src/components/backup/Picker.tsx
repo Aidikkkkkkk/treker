@@ -1,23 +1,39 @@
 import { useState } from "react";
 import { View, Text, Pressable, StyleSheet, ActivityIndicator, Alert } from "react-native";
 import { useBackup } from "@/hooks/useBackup";
+import { reloadAsync } from "expo-updates";
 
 export default function Picker() {
    const { handlerImport, handlerExport } = useBackup();
    const [loading, setLoading] = useState(false);
 
-   const run = async (action: () => Promise<"done" | "cancelled" | "error">, successText: string) => {
+   const handleImport = async () => {
       setLoading(true);
       try {
-         const result = await action();
-         if (result === "done") Alert.alert("Успешно", successText);
+         const result = await handlerImport();
+         if (result === "done")
+            Alert.alert(
+               "Требуется перезапуск",
+               "Резервная копия успешно импортирована. Для отображения новых данных, пожалуйста, перезагрузите приложение",
+               [
+                  {
+                     text: "Перезапустить",
+                     onPress: async () => {
+                        try {
+                           await reloadAsync();
+                        } catch (e) {
+                           console.error("Ошибка при перезапуске:", e);
+                        }
+                     },
+                  },
+               ],
+               { cancelable: false },
+            );
       } finally {
          setLoading(false);
       }
    };
-
-   const handleImport = () => run(handlerImport, "Резервная копия успешно импортирована");
-   const handleExport = () => run(handlerExport, "Резервная копия сохранена");
+   const handleExport = () => Alert.alert("Резервная копия сохранена");
 
    return (
       <View style={styles.container}>
