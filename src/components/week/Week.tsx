@@ -1,5 +1,4 @@
 import { View, Text } from "react-native";
-import { router } from "expo-router";
 import WeekModal from "./WeekModal";
 import ListWeeks from "./ListWeeks";
 import CustomCreateButton from "../global/CustomCreateButton";
@@ -18,9 +17,6 @@ export default function Week() {
          <Text style={SCREEN_STYLES.title}>Недели</Text>
          <ListWeeks items={weeks} onDelete={deleteWeek} onEdit={modal.openEdit} />
          <CustomCreateButton title="+ Новая неделя" onPress={modal.openCreate} />
-         <CustomCreateButton title="Темы" onPress={() => router.push("./Theme")} />
-         <CustomCreateButton title="Данные" onPress={() => router.push("./Backup")} />
-
          {modal.editing ? (
             <WeekModal
                mode="edit"

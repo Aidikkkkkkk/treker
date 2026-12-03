@@ -1,5 +1,5 @@
-import Week from "@/components/week/Week";
+import Body from "@/components/main/Body";
 
-export default function WeekScreen() {
-   return <Week />;
+export default function index() {
+   return <Body />;
 }
