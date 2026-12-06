@@ -40,7 +40,7 @@ export default function Picker() {
          <Pressable style={styles.button} onPress={handleImport} disabled={loading}>
             <Text style={styles.buttonText}>Импортировать резервную копию</Text>
          </Pressable>
-         <Pressable style={styles.button} onPress={handleExport} disabled={loading}>
+         <Pressable style={styles.button} onPress={handlerExport} disabled={loading}>
             <Text style={styles.buttonText}>Экспортировать резервную копию</Text>
          </Pressable>
          {loading && <ActivityIndicator size="small" />}
