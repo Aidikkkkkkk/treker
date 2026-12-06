@@ -6,14 +6,14 @@ import Footer from "./Footer";
 
 export default function AboutApp() {
    const { COLORS } = useStyles();
-
    const themed = StyleSheet.create({
-      safe: { backgroundColor: COLORS.background },
+      safe: {
+         backgroundColor: COLORS.background,
+      },
    });
-
    return (
       <View style={[styles.safe, themed.safe]}>
-         <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+         <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false} bounces={true}>
             <Header />
             <Body />
             <Footer />
@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
    },
    container: {
       paddingHorizontal: 22,
-      paddingTop: 18,
-      paddingBottom: 45,
+      paddingTop: 16,
+      paddingBottom: 40,
    },
 });

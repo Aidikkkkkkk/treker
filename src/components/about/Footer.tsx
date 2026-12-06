@@ -3,20 +3,16 @@ import { useStyles } from "@/context/ThemeContext";
 
 export default function Footer() {
    const { COLORS } = useStyles();
-
    const themed = StyleSheet.create({
-      footerSymbol: { color: COLORS.purple },
-      footerTitle: { color: COLORS.textPrimary },
       footerText: { color: COLORS.textSecondary },
       copyright: { color: COLORS.iconMuted },
+      symbol: { color: COLORS.purple },
    });
-
    return (
       <View style={styles.footer}>
-         <Text style={[styles.footerSymbol, themed.footerSymbol]}>✳</Text>
-         <Text style={[styles.footerTitle, themed.footerTitle]}>Сделано с заботой о прогрессе.</Text>
-         <Text style={[styles.footerText, themed.footerText]}>treker · personal workout tracker</Text>
-         <Text style={[styles.copyright, themed.copyright]}>© {new Date().getFullYear()} · Open source project</Text>
+         <Text style={[styles.footerTitle, { color: COLORS.textPrimary }]}>Treker</Text>
+         <Text style={[styles.footerText, themed.footerText]}>ТВОИ ТРЕНИРОВКИ. ТВОИ ПРАВИЛА.</Text>
+         <Text style={[styles.copyright, themed.copyright]}>© {new Date().getFullYear()} OPEN SOURCE PROJECT</Text>
       </View>
    );
 }
@@ -24,22 +20,28 @@ export default function Footer() {
 const styles = StyleSheet.create({
    footer: {
       alignItems: "center",
-      marginTop: 38,
+      marginTop: 35,
+      paddingTop: 5,
    },
-   footerSymbol: {
-      fontSize: 25,
-      marginBottom: 9,
+   symbol: {
+      fontSize: 22,
+      marginBottom: 7,
    },
    footerTitle: {
-      fontSize: 13,
-      fontWeight: "800",
+      fontSize: 15,
+      fontWeight: "900",
+      letterSpacing: -0.4,
    },
    footerText: {
-      fontSize: 10,
-      marginTop: 7,
+      fontSize: 9,
+      fontWeight: "700",
+      letterSpacing: 1,
+      marginTop: 8,
+      textAlign: "center",
    },
    copyright: {
       fontSize: 9,
       marginTop: 13,
+      letterSpacing: 0.5,
    },
 });

@@ -10,13 +10,11 @@ type FeatureProps = {
 
 function Feature({ emoji, title, description, color }: FeatureProps) {
    const { COLORS } = useStyles();
-
    const themed = StyleSheet.create({
       featureIcon: { backgroundColor: color },
       featureTitle: { color: COLORS.textPrimary },
       featureDescription: { color: COLORS.textSecondary },
    });
-
    return (
       <View style={styles.feature}>
          <View style={[styles.featureIcon, themed.featureIcon]}>
@@ -32,127 +30,111 @@ function Feature({ emoji, title, description, color }: FeatureProps) {
 
 export default function Body() {
    const { COLORS } = useStyles();
-
    const themed = StyleSheet.create({
       dividerLine: { backgroundColor: COLORS.border },
-      dividerSymbol: { color: COLORS.purple },
       sectionLabel: { color: COLORS.textSecondary },
       featuresCard: {
          backgroundColor: COLORS.surface,
          shadowColor: COLORS.background,
       },
       featureDivider: { backgroundColor: COLORS.border },
-
+      storyCard: {
+         backgroundColor: COLORS.surface,
+         borderColor: COLORS.border,
+      },
+      storyLabel: { color: COLORS.purple },
+      storyTitle: { color: COLORS.textPrimary },
+      storyText: { color: COLORS.textSecondary },
+      storyHighlight: { color: COLORS.textPrimary },
       quoteCard: { backgroundColor: COLORS.accentSoft },
       quoteDecoration: { backgroundColor: COLORS.purpleSoft },
       quoteStar: { color: COLORS.purple },
       quoteTitle: { color: COLORS.textPrimary },
       quoteText: { color: COLORS.textSecondary },
-      quoteSignature: { color: COLORS.purple },
-
       techChip: { backgroundColor: COLORS.textPrimary },
       techText: { color: COLORS.textSecondary },
    });
 
    return (
       <>
-         {/* Разделитель */}
          <View style={styles.divider}>
             <View style={[styles.dividerLine, themed.dividerLine]} />
-            <Text style={[styles.dividerSymbol, themed.dividerSymbol]}>✳</Text>
             <View style={[styles.dividerLine, themed.dividerLine]} />
          </View>
-
-         {/* Возможности */}
          <Text style={[styles.sectionLabel, themed.sectionLabel]}>ЧТО ВНУТРИ?</Text>
-
          <View style={[styles.featuresCard, themed.featuresCard]}>
             <Feature
                emoji="📅"
-               title="Тренировочные недели"
-               description="Записывай упражнения, количество подходов и выстраивай собственный тренировочный план."
+               title="Тренировочные планы"
+               description="Составляй расписание по неделям, добавляй упражнения, подходы и повторения. Всё в одном месте."
                color={COLORS.purpleSoft}
             />
-
             <View style={[styles.featureDivider, themed.featureDivider]} />
-
+            <Feature
+               emoji="📊"
+               title="История тренировок"
+               description="Сохраняй выполненные занятия и возвращайся к своим записям. Твой прогресс не потеряется."
+               color={COLORS.accentSoft}
+            />
+            <View style={[styles.featureDivider, themed.featureDivider]} />
             <Feature
                emoji="📦"
-               title="Бэкапы и импорт"
-               description="Создавай резервные копии своих данных и восстанавливай их в любой момент. Твои записи остаются твоими."
+               title="Резервные копии"
+               description="Экспортируй свои данные, делись ими и восстанавливай сохранённую информацию в любой момент."
                color={COLORS.dangerSoft}
             />
-
             <View style={[styles.featureDivider, themed.featureDivider]} />
-
             <Feature
                emoji="🎨"
-               title="Темы наугад"
-               description="Не можешь определиться с оформлением? Доверь выбор случаю и найди неожиданное сочетание цветов."
+               title="Персонализация"
+               description="Выбирай готовые цветовые палитры и оформляй приложение так, как нравится именно тебе."
+               color={COLORS.purpleSoft}
+            />
+            <View style={[styles.featureDivider, themed.featureDivider]} />
+            <Feature
+               emoji="🚫"
+               title="Никакой рекламы"
+               description="Ни баннеров, ни всплывающих окон, ни рекламных пауз. Приложение не отвлекает от тренировок."
                color={COLORS.accentSoft}
             />
          </View>
 
-         {/* Изюминка */}
+         <View style={[styles.storyCard, themed.storyCard]}>
+            <Text style={[styles.storyLabel, themed.storyLabel]}>ПОЧЕМУ НЕ СКАЧАТЬ ГОТОВОЕ? ЗАЧЕМ МУЧИТЬСЯ?</Text>
+            <Text style={[styles.storyTitle, themed.storyTitle]}>Иногда проще написать своё.</Text>
+            <Text style={[styles.storyText, themed.storyText]}>
+               Захотел начать отслеживать свой прогресс. Скачал Fitness Point, открыл его и понял, что написать своё
+               будет легче, чем терпеть рекламу и перегруженный интерфейс.
+            </Text>
+            <View style={styles.storyBottom}>
+               <Text style={[styles.storyHighlight, themed.storyHighlight]}>Так появился Treker.</Text>
+            </View>
+         </View>
          <View style={[styles.quoteCard, themed.quoteCard]}>
             <View style={[styles.quoteDecoration, themed.quoteDecoration]} />
-            <Text style={[styles.quoteStar, themed.quoteStar]}>✦</Text>
-            <Text style={[styles.quoteTitle, themed.quoteTitle]}>Маленькие шаги тоже прогресс.</Text>
+            <Text style={[styles.quoteTitle, themed.quoteTitle]}>Меньше отвлечений. Больше результата.</Text>
             <Text style={[styles.quoteText, themed.quoteText]}>
-               Не нужно каждый раз начинать с понедельника. Просто записывай, что сделал сегодня, и постепенно складывай
-               свою историю.
+               Запланируй тренировку, выполни её и сохрани результат. Всё остальное Treker оставит за кадром.
             </Text>
-            <Text style={[styles.quoteSignature, themed.quoteSignature]}>— treker philosophy</Text>
          </View>
-
-         {/* Технологии */}
          <View style={styles.techSection}>
-            <Text style={[styles.sectionLabel, themed.sectionLabel]}>ПОД КАПОТОМ</Text>
-
+            <Text style={[styles.sectionLabel, themed.sectionLabel]}>РАЗРАБОТКА</Text>
             <View style={styles.techRow}>
-               {["Expo", "React Native", "Android", "Open Source"].map((item) => (
+               {["Expo", "React Native", "Android"].map((item) => (
                   <View key={item} style={[styles.techChip, themed.techChip]}>
                      <Text style={[styles.techText, themed.techText]}>{item}</Text>
                   </View>
                ))}
             </View>
+            <Text style={[styles.techDescription, themed.storyText]}>
+               Разработка и локальная сборка Android-приложения с использованием Expo.
+            </Text>
          </View>
       </>
    );
 }
 
 const styles = StyleSheet.create({
-   // Feature
-   feature: {
-      flexDirection: "row",
-      alignItems: "center",
-      paddingVertical: 17,
-   },
-   featureIcon: {
-      width: 47,
-      height: 47,
-      borderRadius: 16,
-      justifyContent: "center",
-      alignItems: "center",
-      marginRight: 13,
-   },
-   featureEmoji: {
-      fontSize: 22,
-   },
-   featureText: {
-      flex: 1,
-   },
-   featureTitle: {
-      fontSize: 14,
-      fontWeight: "800",
-      marginBottom: 5,
-   },
-   featureDescription: {
-      fontSize: 11,
-      lineHeight: 17,
-   },
-
-   // Body
    divider: {
       flexDirection: "row",
       alignItems: "center",
@@ -162,39 +144,99 @@ const styles = StyleSheet.create({
       flex: 1,
       height: 1,
    },
-   dividerSymbol: {
-      fontSize: 19,
-      marginHorizontal: 15,
-   },
-
    sectionLabel: {
       fontSize: 10,
       fontWeight: "900",
-      letterSpacing: 2,
-      marginBottom: 15,
+      letterSpacing: 1.8,
+      marginBottom: 14,
    },
    featuresCard: {
       borderRadius: 23,
-      paddingHorizontal: 17,
-      paddingVertical: 7,
-      shadowOpacity: 0.06,
-      shadowRadius: 15,
+      paddingHorizontal: 16,
+      paddingVertical: 5,
+      shadowOpacity: 0.05,
+      shadowRadius: 14,
       elevation: 3,
    },
+   feature: {
+      flexDirection: "row",
+      alignItems: "center",
+      paddingVertical: 16,
+   },
+   featureIcon: {
+      width: 45,
+      height: 45,
+      borderRadius: 15,
+      justifyContent: "center",
+      alignItems: "center",
+      marginRight: 13,
+   },
+   featureEmoji: {
+      fontSize: 21,
+   },
+   featureText: {
+      flex: 1,
+   },
+   featureTitle: {
+      fontSize: 13,
+      fontWeight: "900",
+      marginBottom: 5,
+   },
+   featureDescription: {
+      fontSize: 11,
+      lineHeight: 17,
+   },
    featureDivider: {
-      height: 1,
+      height: StyleSheet.hairlineWidth,
+   },
+
+   storyCard: {
+      marginTop: 22,
+      padding: 20,
+      borderRadius: 23,
+      borderWidth: 1,
+   },
+   storyLabel: {
+      fontSize: 9,
+      fontWeight: "900",
+      letterSpacing: 1.6,
+      marginBottom: 12,
+   },
+   storyTitle: {
+      fontSize: 19,
+      fontWeight: "900",
+      letterSpacing: -0.5,
+      marginBottom: 12,
+   },
+   storyText: {
+      fontSize: 12,
+      lineHeight: 20,
+      marginBottom: 11,
+   },
+   storyBottom: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      marginTop: 5,
+   },
+   storyHighlight: {
+      fontSize: 13,
+      fontWeight: "900",
+   },
+   storyEmoji: {
+      fontSize: 19,
    },
 
    quoteCard: {
-      marginTop: 23,
+      marginTop: 18,
       borderRadius: 23,
       padding: 21,
       overflow: "hidden",
    },
    quoteDecoration: {
       position: "absolute",
-      width: 130,
-      height: 130,
+      width: 125,
+      height: 125,
       borderRadius: 65,
       right: -48,
       bottom: -60,
@@ -204,18 +246,13 @@ const styles = StyleSheet.create({
       marginBottom: 10,
    },
    quoteTitle: {
-      fontSize: 18,
+      fontSize: 17,
       fontWeight: "900",
-      marginBottom: 10,
+      marginBottom: 9,
    },
    quoteText: {
       fontSize: 12,
       lineHeight: 19,
-   },
-   quoteSignature: {
-      fontSize: 10,
-      fontWeight: "800",
-      marginTop: 14,
    },
 
    techSection: {
@@ -233,6 +270,11 @@ const styles = StyleSheet.create({
    },
    techText: {
       fontSize: 10,
-      fontWeight: "700",
+      fontWeight: "800",
+   },
+   techDescription: {
+      fontSize: 11,
+      lineHeight: 17,
+      marginTop: 12,
    },
 });

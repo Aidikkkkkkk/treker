@@ -1,16 +1,16 @@
 import { View, Text, Image, StyleSheet } from "react-native";
 import { useStyles } from "@/context/ThemeContext";
 import GithubSticker from "./GithubSticker";
+import CustomBackButton from "../global/CustomBackButton";
+import { Link } from "expo-router";
 
 export default function Header() {
    const { COLORS } = useStyles();
-
    const themed = StyleSheet.create({
-      topLabel: { color: COLORS.textSecondary },
+      label: { color: COLORS.textSecondary },
       openSource: { backgroundColor: COLORS.lightSoft },
       statusDot: { backgroundColor: COLORS.light },
       openSourceText: { color: COLORS.light },
-
       avatarShadow: { backgroundColor: COLORS.purpleSoft },
       avatarFrame: {
          borderColor: COLORS.textPrimary,
@@ -34,54 +34,38 @@ export default function Header() {
    });
 
    return (
-      <>
-         {/* Верхняя часть */}
-         <View style={styles.topBar}>
-            <Text style={[styles.topLabel, themed.topLabel]}>ABOUT THE PROJECT</Text>
-            <View style={[styles.openSource, themed.openSource]}>
-               <View style={[styles.statusDot, themed.statusDot]} />
-               <Text style={[styles.openSourceText, themed.openSourceText]}>OPEN SOURCE</Text>
-            </View>
-         </View>
-
-         {/* Аватар и GitHub */}
+      <View>
+         <CustomBackButton />
          <View style={styles.heroRow}>
             <View style={styles.avatarWrapper}>
                <View style={[styles.avatarShadow, themed.avatarShadow]} />
                <View style={[styles.avatarFrame, themed.avatarFrame]}>
                   <Image source={require("../../../assets/avatar.webp")} style={styles.avatar} resizeMode="cover" />
                </View>
-               <View style={[styles.avatarBadge, themed.avatarBadge]}>
-                  <Text style={[styles.avatarBadgeText, themed.avatarBadgeText]}>✦</Text>
-               </View>
             </View>
-
             <View style={styles.githubBlock}>
                <GithubSticker />
                <Text style={[styles.githubTitle, themed.githubTitle]}>GitHub</Text>
-               <Text style={[styles.githubSubtitle, themed.githubSubtitle]}>Source code</Text>
-               {/* TODO: Добавить ссылку на репозиторий */}
-               <Text style={[styles.repositoryLink, themed.repositoryLink]}>your-repository ↗</Text>
+               <Text style={[styles.githubSubtitle, themed.githubSubtitle]}>Исходный код проекта</Text>
+               <Link
+                  style={[styles.repositoryLink, themed.repositoryLink]}
+                  href="https://github.com/Aidikkkkkkk/treker"
+               >
+                  <Text>https://github.com/Aidikkkkkkk/treker</Text>
+               </Link>
             </View>
          </View>
-
-         {/* Название */}
          <View style={styles.heading}>
             <View style={styles.titleRow}>
-               <Text style={[styles.title, themed.title]}>treker</Text>
-               <View style={[styles.versionBadge, themed.versionBadge]}>
-                  <Text style={[styles.versionText, themed.versionText]}>ANDROID</Text>
-               </View>
+               <Text style={[styles.title, themed.title]}>Treker</Text>
+               <Text style={[styles.subtitle, themed.title]}>OPEN SOURCE APP</Text>
             </View>
-
-            <Text style={[styles.subtitle, themed.subtitle]}>Твои тренировки. Твой ритм. Твоя история.</Text>
-
+            <Text style={[styles.subtitle, themed.subtitle]}>Тренировки под твоим контролем.</Text>
             <Text style={[styles.description, themed.description]}>
-               Небольшое приложение для тех, кто хочет держать свои тренировки под контролем, не превращая планирование
-               в отдельную тренировку.
+               Простое приложение для учёта тренировочного плана. Только то, что действительно нужно.
             </Text>
          </View>
-      </>
+      </View>
    );
 }
 
@@ -90,17 +74,19 @@ const styles = StyleSheet.create({
       flexDirection: "row",
       justifyContent: "space-between",
       alignItems: "center",
-      marginBottom: 27,
+      marginTop: 8,
+      marginBottom: 30,
+      gap: 8,
    },
-   topLabel: {
-      fontSize: 10,
-      fontWeight: "800",
-      letterSpacing: 2,
+   label: {
+      fontSize: 9,
+      fontWeight: "900",
+      letterSpacing: 1.3,
    },
    openSource: {
       flexDirection: "row",
       alignItems: "center",
-      paddingHorizontal: 11,
+      paddingHorizontal: 10,
       paddingVertical: 7,
       borderRadius: 20,
    },
@@ -111,34 +97,33 @@ const styles = StyleSheet.create({
       marginRight: 7,
    },
    openSourceText: {
-      fontSize: 9,
-      fontWeight: "800",
-      letterSpacing: 1,
+      fontSize: 8,
+      fontWeight: "900",
+      letterSpacing: 0.8,
    },
 
    heroRow: {
       flexDirection: "row",
       alignItems: "center",
-      justifyContent: "space-between",
-      marginBottom: 27,
+      marginBottom: 25,
    },
    avatarWrapper: {
-      width: 158,
-      height: 158,
+      width: 142,
+      height: 142,
       justifyContent: "center",
       alignItems: "center",
    },
    avatarShadow: {
       position: "absolute",
-      width: 137,
-      height: 137,
-      borderRadius: 35,
+      width: 121,
+      height: 121,
+      borderRadius: 31,
       transform: [{ rotate: "-9deg" }, { translateY: 6 }],
    },
    avatarFrame: {
-      width: 143,
-      height: 143,
-      borderRadius: 33,
+      width: 129,
+      height: 129,
+      borderRadius: 29,
       overflow: "hidden",
       borderWidth: 4,
       transform: [{ rotate: "-4deg" }],
@@ -149,50 +134,54 @@ const styles = StyleSheet.create({
    },
    avatarBadge: {
       position: "absolute",
-      right: 2,
-      top: 4,
-      width: 30,
-      height: 30,
-      borderRadius: 12,
+      right: 0,
+      top: 3,
+      width: 29,
+      height: 29,
+      borderRadius: 11,
       justifyContent: "center",
       alignItems: "center",
       borderWidth: 2,
    },
    avatarBadgeText: {
-      fontSize: 17,
+      fontSize: 16,
    },
 
    githubBlock: {
       alignItems: "center",
       flex: 1,
-      marginLeft: 15,
+      marginLeft: 12,
    },
    githubTitle: {
       fontSize: 15,
       fontWeight: "900",
-      marginTop: 13,
+      marginTop: 11,
    },
    githubSubtitle: {
-      fontSize: 11,
-      marginTop: 3,
+      fontSize: 10,
+      marginTop: 4,
+      textAlign: "center",
    },
    repositoryLink: {
-      fontSize: 10,
+      fontSize: 14,
       fontWeight: "700",
-      marginTop: 8,
+      marginLeft: 24,
    },
 
    heading: {
-      marginTop: 4,
+      marginTop: 3,
    },
    titleRow: {
-      flexDirection: "row",
+      flexDirection: "column",
       alignItems: "center",
+      justifyContent: "center",
+      gap: 4,
+      padding: 6,
    },
    title: {
-      fontSize: 43,
+      fontSize: 46,
       fontWeight: "900",
-      letterSpacing: -2,
+      letterSpacing: -2.5,
    },
    versionBadge: {
       borderRadius: 8,
@@ -207,13 +196,13 @@ const styles = StyleSheet.create({
       letterSpacing: 1,
    },
    subtitle: {
-      fontSize: 15,
-      fontWeight: "800",
-      marginTop: 5,
+      fontSize: 16,
+      fontWeight: "900",
+      marginTop: 4,
    },
    description: {
-      fontSize: 13,
-      lineHeight: 21,
-      marginTop: 13,
+      fontSize: 12,
+      lineHeight: 20,
+      marginTop: 12,
    },
 });
