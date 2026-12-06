@@ -1,12 +1,12 @@
 import { View, StyleSheet } from "react-native";
 import { router } from "expo-router";
-import MainPageButton from "./MainPageButton";
+import CustomButtonIcon from "../global/CustomButtonIcon";
 
 export default function Footer() {
    return (
       <View style={styles.container}>
-         <MainPageButton title="Темы" icon="palette-outline" onPress={() => router.push("./Theme")} />
-         <MainPageButton title="Данные" icon="database-sync-outline" onPress={() => router.push("./Backup")} />
+         <CustomButtonIcon title="Темы" icon="palette-outline" onPress={() => router.push("./Theme")} />
+         <CustomButtonIcon title="Данные" icon="database-sync-outline" onPress={() => router.push("./Backup")} />
       </View>
    );
 }

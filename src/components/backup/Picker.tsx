@@ -1,67 +1,131 @@
 import { useState } from "react";
-import { View, Text, Pressable, StyleSheet, ActivityIndicator, Alert } from "react-native";
+import { View, Text, StyleSheet, ActivityIndicator, Alert } from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useBackup } from "@/hooks/useBackup";
 import { reloadAsync } from "expo-updates";
+import { useStyles } from "@/context/ThemeContext";
+import CustomButtonIcon from "../global/CustomButtonIcon";
 
 export default function Picker() {
    const { handlerImport, handlerExport } = useBackup();
    const [loading, setLoading] = useState(false);
+   const { COLORS } = useStyles();
 
    const handleImport = async () => {
+      if (loading) return;
       setLoading(true);
       try {
          const result = await handlerImport();
-         if (result === "done")
+         if (result === "done") {
             Alert.alert(
                "Требуется перезапуск",
                "Резервная копия успешно импортирована. Для отображения новых данных, пожалуйста, перезагрузите приложение",
                [
                   {
                      text: "Перезапустить",
-                     onPress: async () => {
-                        try {
-                           await reloadAsync();
-                        } catch (e) {
-                           console.error("Ошибка при перезапуске:", e);
-                        }
-                     },
+                     onPress: async () => await reloadAsync(),
                   },
                ],
                { cancelable: false },
             );
+         }
       } finally {
          setLoading(false);
       }
    };
-   const handleExport = () => Alert.alert("Резервная копия сохранена");
+   const handleExport = async () => {
+      if (loading) return;
+      setLoading(true);
+      try {
+         await handlerExport();
+         Alert.alert("Готово", "Резервная копия сохранена");
+      } finally {
+         setLoading(false);
+      }
+   };
 
    return (
-      <View style={styles.container}>
-         <Pressable style={styles.button} onPress={handleImport} disabled={loading}>
-            <Text style={styles.buttonText}>Импортировать резервную копию</Text>
-         </Pressable>
-         <Pressable style={styles.button} onPress={handlerExport} disabled={loading}>
-            <Text style={styles.buttonText}>Экспортировать резервную копию</Text>
-         </Pressable>
-         {loading && <ActivityIndicator size="small" />}
+      <View style={[styles.container, { backgroundColor: COLORS.background }]}>
+         <View style={[styles.card, { backgroundColor: COLORS.surface, borderColor: COLORS.border }]}>
+            <View style={[styles.iconWrapper, { backgroundColor: COLORS.accentSoft }]}>
+               <MaterialCommunityIcons name="database-sync-outline" size={28} color={COLORS.accent} />
+            </View>
+            <Text style={[styles.title, { color: COLORS.textPrimary }]}>Резервное копирование</Text>
+            <Text style={[styles.description, { color: COLORS.textSecondary }]}>
+               Сохраните файл с тренировками на устройство или восстановите данные из ранее созданной копии.
+            </Text>
+         </View>
+         <View style={[styles.actions, loading && styles.actionsDisabled]}>
+            <CustomButtonIcon
+               title="Экспортировать резервную копию"
+               icon="database-export-outline"
+               onPress={handleExport}
+               fullWidth
+            />
+            <CustomButtonIcon
+               title="Импортировать резервную копию"
+               icon="database-import-outline"
+               onPress={handleImport}
+               fullWidth
+               style={{ backgroundColor: COLORS.light }}
+            />
+         </View>
+         {loading && (
+            <View style={styles.loaderContainer}>
+               <ActivityIndicator size="small" color={COLORS.accent} />
+               <Text style={[styles.loaderText, { color: COLORS.textSecondary }]}>Обработка данных...</Text>
+            </View>
+         )}
       </View>
    );
 }
 
 const styles = StyleSheet.create({
    container: {
-      gap: 12,
-      padding: 16,
+      flex: 1,
+      padding: 24,
+      gap: 16,
+      justifyContent: "center",
    },
-   button: {
-      backgroundColor: "#2563EB",
-      padding: 14,
-      borderRadius: 8,
+   card: {
+      padding: 20,
+      borderRadius: 20,
+      borderWidth: 1,
       alignItems: "center",
+      gap: 10,
    },
-   buttonText: {
-      color: "#FFFFFF",
-      fontSize: 15,
-      fontWeight: "600",
+   iconWrapper: {
+      width: 56,
+      height: 56,
+      borderRadius: 16,
+      alignItems: "center",
+      justifyContent: "center",
+      marginBottom: 4,
+   },
+   title: {
+      fontSize: 18,
+      fontWeight: "800",
+   },
+   description: {
+      fontSize: 14,
+      textAlign: "center",
+      lineHeight: 20,
+   },
+   actions: {
+      gap: 12,
+   },
+   actionsDisabled: {
+      opacity: 0.5,
+      pointerEvents: "none",
+   },
+   loaderContainer: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 8,
+   },
+   loaderText: {
+      fontSize: 13,
+      fontWeight: "500",
    },
 });

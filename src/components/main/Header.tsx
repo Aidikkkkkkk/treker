@@ -2,8 +2,8 @@ import { View, StyleSheet, Text } from "react-native";
 import { router } from "expo-router";
 import Svg, { Polyline } from "react-native-svg";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import MainPageButton from "./MainPageButton";
 import { useStyles } from "@/context/ThemeContext";
+import CustomButtonIcon from "../global/CustomButtonIcon";
 
 export default function Header() {
    const { COLORS } = useStyles();
@@ -23,8 +23,8 @@ export default function Header() {
                </View>
             </View>
             <View style={styles.actions}>
-               <MainPageButton title="Подробнее" icon="information-outline" onPress={() => router.push("./About")} />
-               <MainPageButton title="Настройки" icon="cog-outline" onPress={() => router.push("./Settings")} />
+               <CustomButtonIcon title="Подробнее" icon="information-outline" onPress={() => router.push("./About")} />
+               <CustomButtonIcon title="Настройки" icon="cog-outline" onPress={() => router.push("./Settings")} />
             </View>
          </View>
       </View>

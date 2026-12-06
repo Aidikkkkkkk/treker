@@ -2,7 +2,7 @@ import { Pressable, Text, StyleSheet, ViewStyle } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useStyles } from "@/context/ThemeContext";
 
-type MainPageButtonProps = {
+type CustomButtonIconProps = {
    title: string;
    icon: React.ComponentProps<typeof MaterialCommunityIcons>["name"];
    onPress: () => void;
@@ -10,7 +10,7 @@ type MainPageButtonProps = {
    style?: ViewStyle;
 };
 
-export default function MainPageButton({ title, icon, onPress, fullWidth = false, style }: MainPageButtonProps) {
+export default function CustomButtonIcon({ title, icon, onPress, fullWidth = false, style }: CustomButtonIconProps) {
    const { COLORS } = useStyles();
 
    return (

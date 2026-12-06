@@ -2,9 +2,9 @@ import { View, Text, StyleSheet } from "react-native";
 import { router } from "expo-router";
 import Header from "./Header";
 import Footer from "./Footer";
-import MainPageButton from "./MainPageButton";
 import { useStyles } from "@/context/ThemeContext";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+import CustomButtonIcon from "../global/CustomButtonIcon";
 
 export default function Body() {
    const { COLORS } = useStyles();
@@ -22,7 +22,7 @@ export default function Body() {
                   Перейди к неделям, чтобы продолжить.
                </Text>
             </View>
-            <MainPageButton
+            <CustomButtonIcon
                title="Перейти к неделям"
                icon="calendar-week-outline"
                fullWidth
