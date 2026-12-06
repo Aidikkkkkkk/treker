@@ -1,4 +1,4 @@
-import { Pressable, Text, StyleSheet } from "react-native";
+import { Pressable, Text, StyleSheet, ViewStyle } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useStyles } from "@/context/ThemeContext";
 
@@ -6,37 +6,58 @@ type MainPageButtonProps = {
    title: string;
    icon: React.ComponentProps<typeof MaterialCommunityIcons>["name"];
    onPress: () => void;
+   fullWidth?: boolean;
+   style?: ViewStyle;
 };
 
-export default function MainPageButton({ title, icon, onPress }: MainPageButtonProps) {
+export default function MainPageButton({ title, icon, onPress, fullWidth = false, style }: MainPageButtonProps) {
    const { COLORS } = useStyles();
+
    return (
       <Pressable
          onPress={onPress}
-         style={({ pressed }) => [styles.button, { backgroundColor: COLORS.accent }, pressed && styles.pressed]}
+         accessibilityRole="button"
+         style={({ pressed }) => [
+            styles.button,
+            { backgroundColor: COLORS.accent },
+            fullWidth && styles.fullWidth,
+            pressed && styles.pressed,
+            style,
+         ]}
       >
-         <MaterialCommunityIcons name={icon} size={20} color={COLORS.textOnAccent} />
-         <Text style={[styles.text, { color: COLORS.textOnAccent }]}>{title}</Text>
+         <MaterialCommunityIcons name={icon} size={23} color={COLORS.textOnAccent} />
+
+         <Text style={[styles.text, { color: COLORS.textOnAccent }]} numberOfLines={1}>
+            {title}
+         </Text>
       </Pressable>
    );
 }
 
 const styles = StyleSheet.create({
    button: {
+      minHeight: 52,
       flexDirection: "row",
       alignItems: "center",
       justifyContent: "center",
       alignSelf: "flex-start",
-      gap: 7,
-      paddingHorizontal: 12,
-      paddingVertical: 9,
-      borderRadius: 12,
+      gap: 9,
+      paddingHorizontal: 17,
+      paddingVertical: 12,
+      borderRadius: 16,
    },
+
+   fullWidth: {
+      alignSelf: "stretch",
+   },
+
    text: {
-      fontSize: 13,
+      fontSize: 15,
       fontWeight: "700",
    },
+
    pressed: {
-      opacity: 0.65,
+      opacity: 0.75,
+      transform: [{ scale: 0.97 }],
    },
 });
