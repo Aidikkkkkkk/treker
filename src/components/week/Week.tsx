@@ -6,6 +6,7 @@ import { useWeeks } from "@/hooks/useWeeks";
 import { useEntityModal } from "@/hooks/global/useEntityModal";
 import { IDtoWeekChange } from "@/types";
 import { useStyles } from "@/context/ThemeContext";
+import CustomBackButton from "../global/CustomBackButton";
 
 export default function Week() {
    const { SCREEN_STYLES } = useStyles();
@@ -14,7 +15,10 @@ export default function Week() {
 
    return (
       <View style={SCREEN_STYLES.content}>
-         <Text style={SCREEN_STYLES.title}>Недели</Text>
+         <View style={SCREEN_STYLES.header}>
+            <CustomBackButton />
+            <Text style={SCREEN_STYLES.title}>Недели</Text>
+         </View>
          <ListWeeks items={weeks} onDelete={deleteWeek} onEdit={modal.openEdit} />
          <CustomCreateButton title="+ Новая неделя" onPress={modal.openCreate} />
          {modal.editing ? (

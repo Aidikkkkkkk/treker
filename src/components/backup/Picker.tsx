@@ -5,6 +5,7 @@ import { useBackup } from "@/hooks/useBackup";
 import { reloadAsync } from "expo-updates";
 import { useStyles } from "@/context/ThemeContext";
 import CustomButtonIcon from "../global/CustomButtonIcon";
+import CustomBackButton from "../global/CustomBackButton";
 
 export default function Picker() {
    const { handlerImport, handlerExport } = useBackup();
@@ -46,6 +47,7 @@ export default function Picker() {
 
    return (
       <View style={[styles.container, { backgroundColor: COLORS.background }]}>
+         <CustomBackButton />
          <View style={[styles.card, { backgroundColor: COLORS.surface, borderColor: COLORS.border }]}>
             <View style={[styles.iconWrapper, { backgroundColor: COLORS.accentSoft }]}>
                <MaterialCommunityIcons name="database-sync-outline" size={28} color={COLORS.accent} />
