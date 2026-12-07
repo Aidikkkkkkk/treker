@@ -1,8 +1,9 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { initdb } from "@/service/model";
 import { TrekerRepository } from "@/service/repository";
-import { TrekerService, ServiceError } from "@/service/service";
+import { TrekerService } from "@/service/service";
 import { GlobalError } from "@/components/global/GlobalError";
+import { ServiceError } from "@/service/errorHandler";
 
 const TrekerContext = createContext<TrekerService | null | undefined>(undefined);
 
@@ -17,10 +18,8 @@ export function TrekerProvider({ children }: { children: React.ReactNode }) {
             setService(new TrekerService(repository));
          } catch (error) {
             console.error("Ошибка инициализации БД:", error);
-
-            if (error instanceof ServiceError) {
-               GlobalError.show({ message: error.message, error: error.error });
-            } else {
+            if (error instanceof ServiceError) GlobalError.show({ message: error.message, error: error.error });
+            else {
                GlobalError.show({
                   message: "Не удалось запустить приложение",
                   error: "Ошибка инициализации базы данных",
@@ -28,7 +27,6 @@ export function TrekerProvider({ children }: { children: React.ReactNode }) {
             }
          }
       }
-
       initialize();
    }, []);
 
@@ -37,8 +35,7 @@ export function TrekerProvider({ children }: { children: React.ReactNode }) {
 
 export function useTreker() {
    const context = useContext(TrekerContext);
-   if (context === undefined) {
-      throw new Error("useTreker должен использоваться внутри TrekerProvider");
-   }
+   if (context === undefined) throw new Error("useTreker должен использоваться внутри TrekerProvider");
+
    return context;
 }

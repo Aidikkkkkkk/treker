@@ -1,6 +1,8 @@
 import * as SQLite from "expo-sqlite";
+import { SQLiteStorage } from "expo-sqlite/kv-store";
 
-export const DATABASE_NAME = "test9";
+export const DATABASE_NAME = "test10";
+export const kv_storage = new SQLiteStorage(DATABASE_NAME);
 export async function initdb() {
    const db = await SQLite.openDatabaseAsync(DATABASE_NAME);
    await db.execAsync(`

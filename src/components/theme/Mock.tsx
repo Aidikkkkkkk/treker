@@ -6,8 +6,7 @@ import { Ionicons } from "@expo/vector-icons";
 import CustomBackButton from "../global/CustomBackButton";
 
 function Card() {
-   const { COLORS, LIST_ITEM_STYLES, SCREEN_STYLES } = useStyles();
-
+   const { COLORS, LIST_ITEM_STYLES } = useStyles();
    return (
       <View style={[styles.card, { borderColor: COLORS.border, backgroundColor: COLORS.surface }]}>
          <View style={styles.badges}>
@@ -24,7 +23,6 @@ function Card() {
 
 function Fields() {
    const { COLORS, FORM_STYLES } = useStyles();
-
    return (
       <View style={FORM_STYLES.row}>
          <View style={[FORM_STYLES.field, FORM_STYLES.flex, styles.field]}>
@@ -43,7 +41,6 @@ function Fields() {
 
 function Buttons() {
    const { FORM_STYLES } = useStyles();
-
    return (
       <View style={FORM_STYLES.row}>
          <View style={[FORM_STYLES.secondaryButton, styles.button]}>
@@ -58,7 +55,6 @@ function Buttons() {
 
 function DangerBadge() {
    const { COLORS } = useStyles();
-
    return (
       <View style={[styles.dangerBadge, { backgroundColor: COLORS.dangerSoft }]}>
          <Text style={[styles.dangerText, { color: COLORS.danger }]}>Удалить</Text>
