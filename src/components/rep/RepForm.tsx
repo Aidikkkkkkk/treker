@@ -25,8 +25,8 @@ export default function RepForm({ lastRep, editing, onCreate, onChange, onCancel
    }, [editing]);
 
    function openForm() {
-      setWeight(lastRep ? String(lastRep.weight) : "");
-      setReps(lastRep ? String(lastRep.reps) : "");
+      setWeight(lastRep?.weight != null ? String(lastRep.weight) : "");
+      setReps(lastRep?.reps != null ? String(lastRep.reps) : "");
       setOpen(true);
    }
 
