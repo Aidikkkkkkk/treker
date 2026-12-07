@@ -13,15 +13,16 @@ interface WorkoutProps {
 }
 
 export default function Workout({ week_id }: WorkoutProps) {
-   const { SCREEN_STYLES } = useStyles();
+   const { SCREEN_STYLES, LIST_ITEM_STYLES } = useStyles();
    const { workouts, createWorkout, changeWorkout, deleteWorkout } = useWorkouts(week_id);
    const modal = useEntityModal<IDtoWorkoutChange>();
-
+   const isHeavy = workouts[0]?.intensity === "heavy";
    return (
       <View style={SCREEN_STYLES.content}>
          <View style={SCREEN_STYLES.header}>
             <CustomBackButton />
             <Text style={SCREEN_STYLES.title}>Тренировки</Text>
+            <Text style={{ fontSize: 14 }}>{isHeavy ? "тяжёлой" : "лёгкой"} недели</Text>
          </View>
          <ListWorkouts items={workouts} onDelete={deleteWorkout} onEdit={modal.openEdit} />
          <CustomCreateButton title="+ Новая тренировка" onPress={modal.openCreate} />

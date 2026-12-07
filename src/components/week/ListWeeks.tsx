@@ -8,11 +8,25 @@ import { useStyles } from "@/context/ThemeContext";
 export default function ListWeeks({ items, onDelete, onEdit }: BaseListProps<IWeekResult>) {
    const { LIST_ITEM_STYLES } = useStyles();
 
+   const formatDateRange = (minDate: string | null, maxDate: string | null) => {
+      if (!minDate || !maxDate) return "Тренировок пока нет";
+      const options: Intl.DateTimeFormatOptions = {
+         day: "numeric",
+         month: "short",
+      };
+      const start = new Date(minDate).toLocaleDateString("ru-RU", options).replace(".", "");
+      const end = new Date(maxDate).toLocaleDateString("ru-RU", options).replace(".", "");
+      return start === end ? start : `${start} — ${end}`;
+   };
+
    function renderWeek({ item, index }: { item: IWeekResult; index: number }) {
       const isHeavy = item.intensity === "heavy";
       return (
          <View style={LIST_ITEM_STYLES.row}>
-            <Text style={LIST_ITEM_STYLES.title}>Неделя {index + 1}</Text>
+            <View style={{ gap: 4 }}>
+               <Text style={LIST_ITEM_STYLES.title}>Неделя {items.length - index}</Text>
+               <Text style={{ fontSize: 13, color: "#6B7280" }}>{formatDateRange(item.minDate, item.maxDate)}</Text>
+            </View>
             <View style={[LIST_ITEM_STYLES.badge, isHeavy ? LIST_ITEM_STYLES.heavyBadge : LIST_ITEM_STYLES.lightBadge]}>
                <Text
                   style={[
@@ -26,7 +40,6 @@ export default function ListWeeks({ items, onDelete, onEdit }: BaseListProps<IWe
          </View>
       );
    }
-
    return (
       <List<IWeekResult>
          data={items}

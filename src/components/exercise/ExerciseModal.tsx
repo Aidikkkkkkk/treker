@@ -10,11 +10,11 @@ type ExerciseModalProps = EntityModalProps<Omit<IDtoExercise, "workout_id">, IDt
 
 export default function ExerciseModal(props: ExerciseModalProps) {
    const { COLORS } = useStyles();
-   const initial = props.mode === "edit" ? props.initialData.nameExercise : null;
-   const [selected, setSelected] = useState<string | null>(initial);
+   const initial = props.mode === "edit" ? props.initialData.exercise_catalog_id : null;
+   const [selectedId, setSelectedId] = useState<number | null>(initial);
 
    useEffect(() => {
-      if (props.visible) setSelected(initial);
+      if (props.visible) setSelectedId(initial);
    }, [props.visible, initial]);
 
    const styles = StyleSheet.create({
@@ -32,11 +32,13 @@ export default function ExerciseModal(props: ExerciseModalProps) {
       chipText: { fontSize: 14, color: COLORS.textSecondary },
       chipTextSelected: { color: COLORS.textPrimary },
    });
-
    function handleSubmit() {
-      if (!selected) return;
-      if (props.mode === "edit") props.onChange({ id: props.initialData.id, nameExercise: selected });
-      else props.onCreate({ nameExercise: selected });
+      if (!selectedId) return;
+      if (props.mode === "edit") {
+         props.onChange({ id: props.initialData.id, exercise_catalog_id: selectedId });
+      } else {
+         props.onCreate({ exercise_catalog_id: selectedId });
+      }
       props.onClose();
    }
 
@@ -47,7 +49,7 @@ export default function ExerciseModal(props: ExerciseModalProps) {
          visible={props.visible}
          title={isEditing ? "Изменить упражнение" : "Выбрать упражнение"}
          onClose={props.onClose}
-         submit={{ title: isEditing ? "Сохранить" : "Выбрать", onPress: handleSubmit, disabled: !selected }}
+         submit={{ title: isEditing ? "Сохранить" : "Выбрать", onPress: handleSubmit, disabled: !selectedId }}
       >
          {props.catalog.length > 0 && (
             <ScrollView
@@ -57,12 +59,12 @@ export default function ExerciseModal(props: ExerciseModalProps) {
                keyboardShouldPersistTaps="handled"
             >
                {props.catalog.map((item) => {
-                  const isSelected = selected === item.nameExercise;
+                  const isSelected = selectedId === item.id;
                   return (
                      <Pressable
                         key={item.id}
                         style={[styles.chip, isSelected && styles.chipSelected]}
-                        onPress={() => setSelected(isSelected ? null : item.nameExercise)}
+                        onPress={() => setSelectedId(isSelected ? null : item.id)}
                      >
                         <Text style={[styles.chipText, isSelected && styles.chipTextSelected]}>
                            {item.nameExercise}

@@ -25,9 +25,9 @@ export async function initdb() {
       CREATE TABLE IF NOT EXISTS exercise (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       workout_id INTEGER NOT NULL,
-      nameExercise TEXT NOT NULL,
-      FOREIGN KEY (workout_id)
-            REFERENCES workout(id) ON DELETE CASCADE
+      exercise_catalog_id INTEGER NOT NULL,
+      FOREIGN KEY (workout_id) REFERENCES workout(id) ON DELETE CASCADE,
+      FOREIGN KEY (exercise_catalog_id) REFERENCES exercise_catalog(id) ON DELETE CASCADE
       );
 
       CREATE TABLE IF NOT EXISTS rep (

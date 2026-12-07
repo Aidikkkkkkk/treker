@@ -56,15 +56,46 @@ export class TrekerRepository {
       return result.lastInsertRowId;
    }
    async getAllRowsWeeks() {
-      return (await this.db.getAllAsync("SELECT * FROM week")) as IWeekResult[];
+      return await this.db.getAllAsync<IWeekResult>(
+         `SELECT
+            w.id,
+            w.intensity,
+            MIN(work.dateWorkout) AS minDate,
+            MAX(work.dateWorkout) AS maxDate,
+            MAX(work.dateWorkout) AS dateWorkout,
+            ROW_NUMBER() OVER (
+               ORDER BY COALESCE(MAX(work.dateWorkout), strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ASC, w.id ASC
+            ) AS weekNumber
+         FROM week AS w
+         LEFT JOIN workout AS work ON w.id = work.week_id
+         GROUP BY w.id
+         ORDER BY COALESCE(MAX(work.dateWorkout), strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) DESC, w.id DESC`,
+      );
    }
    async getAllRowsWorkouts(week_id: number) {
-      return (await this.db.getAllAsync("SELECT * FROM workout WHERE week_id = ?", [week_id])) as IWorkoutResult[];
+      return (await this.db.getAllAsync(
+         `SELECT
+            work.*,
+            w.intensity
+          FROM workout AS work
+          INNER JOIN week AS w ON work.week_id = w.id
+          WHERE work.week_id = ?
+          ORDER BY work.dateWorkout DESC`,
+         [week_id],
+      )) as IWorkoutResult[];
    }
-   async getAllRowsExercises(workout_id: number): Promise<IExerciseResult[]> {
-      return (await this.db.getAllAsync("SELECT * FROM exercise WHERE workout_id = ?", [
-         workout_id,
-      ])) as IExerciseResult[];
+   async getAllRowsExercises(workout_id: number) {
+      return (await this.db.getAllAsync(
+         `SELECT
+            e.id,
+            e.workout_id,
+            e.exercise_catalog_id,
+            c.nameExercise
+          FROM exercise AS e
+          INNER JOIN exercise_catalog AS c ON e.exercise_catalog_id = c.id
+          WHERE e.workout_id = ?`,
+         [workout_id],
+      )) as IExerciseResult[];
    }
    async getAllRowsReps(exercise_id: number) {
       return (await this.db.getAllAsync("SELECT * FROM rep WHERE exercise_id = ?", [exercise_id])) as IRepResult[];

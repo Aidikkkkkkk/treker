@@ -1,19 +1,22 @@
 export interface IWeekResult {
    id: number;
    intensity: "light" | "heavy";
+   minDate: string | null;
+   maxDate: string | null;
 }
 
 export interface IWorkoutResult {
    id: number;
    dateWorkout: string;
+   intensity: "light" | "heavy";
 }
 
 export interface IExerciseResult {
    id: number;
    workout_id: number;
+   exercise_catalog_id: number;
    nameExercise: string;
 }
-
 export interface IRepResult {
    id: number;
    exercise_id: number;
@@ -38,7 +41,7 @@ export interface IDtoWorkout {
 
 export interface IDtoExercise {
    workout_id: number;
-   nameExercise: string;
+   exercise_catalog_id: number;
 }
 
 export interface IDtoRep {
@@ -64,7 +67,7 @@ export interface IDtoWorkoutChange {
 
 export interface IDtoExerciseChange {
    id: number;
-   nameExercise: string;
+   exercise_catalog_id: number;
 }
 
 export interface IDtoRepChange {
