@@ -1,5 +1,6 @@
 import { View, Text, Pressable, Modal, StyleSheet } from "react-native";
 import { useStyles } from "@/context/ThemeContext";
+import { useKeyboardHeight } from "@/hooks/useKeyboardHeight";
 
 interface CustomModalProps {
    visible: boolean;
@@ -11,6 +12,7 @@ interface CustomModalProps {
 
 export default function CustomModal({ visible, title, onClose, children, submit }: CustomModalProps) {
    const { COLORS, MODAL_STYLES } = useStyles();
+   const keyboardHeight = useKeyboardHeight();
    const styles = StyleSheet.create({
       header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 12 },
       closeButton: {
@@ -27,7 +29,7 @@ export default function CustomModal({ visible, title, onClose, children, submit 
 
    return (
       <Modal visible={visible} transparent animationType="slide" statusBarTranslucent onRequestClose={onClose}>
-         <View style={MODAL_STYLES.overlay}>
+         <View style={[MODAL_STYLES.overlay, { paddingBottom: keyboardHeight }]}>
             <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
             <View style={MODAL_STYLES.modal}>
                <View style={MODAL_STYLES.indicatorContainer}>
