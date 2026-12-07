@@ -9,14 +9,12 @@ interface SavedThemesValue {
    loadTheme: (id: string) => void;
    deleteTheme: (id: string) => void;
 }
-
 type ThemeValue = ReturnType<typeof makeStyles> & {
    colors: ReturnType<typeof useTheme>["state"]["colors"];
    mode: ReturnType<typeof useTheme>["state"]["mode"];
    scheme: ReturnType<typeof useTheme>["state"]["scheme"];
    applyTheme: (patch: ThemePatch) => void;
 };
-
 const ThemeContext = createContext<ThemeValue | undefined>(undefined);
 const SavedThemesContext = createContext<SavedThemesValue | undefined>(undefined);
 export function ThemeProvider({ children }: { children: React.ReactNode }) {

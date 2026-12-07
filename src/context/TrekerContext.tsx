@@ -29,7 +29,6 @@ export function TrekerProvider({ children }: { children: React.ReactNode }) {
       }
       initialize();
    }, []);
-
    return <TrekerContext.Provider value={service}>{children}</TrekerContext.Provider>;
 }
 

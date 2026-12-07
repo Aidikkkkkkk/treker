@@ -4,7 +4,6 @@ import { IDtoRep, IDtoRepChange, IRepResult } from "@/types";
 
 export function useRep(exercise_id: number) {
    const treker = useTreker();
-
    const {
       items: reps,
       deleteItem: deleteRep,
@@ -21,7 +20,6 @@ export function useRep(exercise_id: number) {
       parentId: exercise_id,
       entityName: "подходы",
    });
-
    return {
       reps,
       deleteRep,

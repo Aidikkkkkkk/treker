@@ -18,11 +18,9 @@ export class TrekerService {
    constructor(trekerRepository: TrekerRepository) {
       this.trekerRepository = trekerRepository;
    }
-
    private handleError(message: string, error: unknown): never {
       throw new ServiceError(message, error instanceof Error ? error.message : String(error));
    }
-
    private validateDate(dateString: string): string {
       const date = new Date(dateString);
       if (isNaN(date.getTime())) {
@@ -56,7 +54,6 @@ export class TrekerService {
          this.handleError("Не удалось создать новую неделю", error);
       }
    }
-
    async createWorkout(dto: IDtoWorkout) {
       const validatedDto = {
          dateWorkout: this.validateDate(dto.dateWorkout),
@@ -68,7 +65,6 @@ export class TrekerService {
          this.handleError("Не удалось создать новую тренировку", error);
       }
    }
-
    async createExercise(dto: IDtoExercise) {
       const validateNameExercise = String(dto.nameExercise).trim();
       if (!validateNameExercise) {
@@ -141,7 +137,6 @@ export class TrekerService {
          this.handleError("Не удалось получить список упражнений", error);
       }
    }
-
    async getAllReps(exercise_id: number) {
       const validatedId = this.validateNumber(exercise_id);
       try {
@@ -150,7 +145,6 @@ export class TrekerService {
          this.handleError("Не удалось получить список подходов", error);
       }
    }
-
    async getAllExerciseCatalog() {
       try {
          return await this.trekerRepository.getAllRowsExerciseCatalog();
@@ -158,7 +152,6 @@ export class TrekerService {
          this.handleError("Не удалось получить каталог упражнений", error);
       }
    }
-
    async deleteWorkout(id: number) {
       const validatedId = this.validateNumber(id);
       try {
@@ -167,7 +160,6 @@ export class TrekerService {
          this.handleError("Не удалось удалить тренировку", error);
       }
    }
-
    async deleteWeek(id: number) {
       const validatedId = this.validateNumber(id);
       try {
@@ -176,7 +168,6 @@ export class TrekerService {
          this.handleError("Не удалось удалить неделю", error);
       }
    }
-
    async deleteExercise(id: number) {
       const validatedId = this.validateNumber(id);
       try {
@@ -185,7 +176,6 @@ export class TrekerService {
          this.handleError("Не удалось удалить упражнение", error);
       }
    }
-
    async deleteRep(id: number) {
       const validatedId = this.validateNumber(id);
       try {
@@ -194,7 +184,6 @@ export class TrekerService {
          this.handleError("Не удалось удалить подход", error);
       }
    }
-
    async deleteFromExerciseCatalog(id: number) {
       const validatedId = this.validateNumber(id);
       try {
@@ -203,7 +192,6 @@ export class TrekerService {
          this.handleError("Не удалось удалить упражнение из каталога", error);
       }
    }
-
    async changeWeek(dto: IDtoWeekChange) {
       const validatedIntensity = (dto.intensity === "light" ? "light" : "heavy") as "light" | "heavy";
       const validatedDto: IDtoWeekChange = {
@@ -216,7 +204,6 @@ export class TrekerService {
          this.handleError("Не удалось изменить неделю", error);
       }
    }
-
    async changeWorkout(dto: IDtoWorkoutChange) {
       const validatedDto: IDtoWorkoutChange = {
          id: this.validateNumber(dto.id),
@@ -228,7 +215,6 @@ export class TrekerService {
          this.handleError("Не удалось изменить тренировку", error);
       }
    }
-
    async changeExercise(dto: IDtoExerciseChange) {
       const validateNameExercise = String(dto.nameExercise).trim();
       if (!validateNameExercise) {
@@ -256,7 +242,6 @@ export class TrekerService {
          this.handleError("Не удалось изменить подход", error);
       }
    }
-
    async changeExerciseCatalog(dto: IDtoExerciseCatalogChange) {
       const validateNameExercise = String(dto.nameExercise).trim();
       if (!validateNameExercise) {
@@ -275,7 +260,6 @@ export class TrekerService {
    async serializeDb(): Promise<Uint8Array> {
       return this.trekerRepository.serializeDb();
    }
-
    async restoreDb(fileName: string, directory: string) {
       return this.trekerRepository.restoreDb(fileName, directory);
    }

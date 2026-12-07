@@ -3,7 +3,6 @@ import { Keyboard, Platform } from "react-native";
 
 export function useKeyboardHeight() {
    const [height, setHeight] = useState(0);
-
    useEffect(() => {
       const ios = Platform.OS === "ios";
       const show = Keyboard.addListener(ios ? "keyboardWillShow" : "keyboardDidShow", (e) =>

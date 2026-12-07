@@ -4,7 +4,6 @@ import { IWeekResult, IDtoWeek, IDtoWeekChange } from "@/types";
 
 export function useWeeks() {
    const treker = useTreker();
-
    const {
       items: weeks,
       deleteItem: deleteWeek,
@@ -20,7 +19,6 @@ export function useWeeks() {
       entityName: "недели",
       change: (dto) => treker!.changeWeek(dto),
    });
-
    return {
       weeks,
       deleteWeek,

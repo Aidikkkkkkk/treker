@@ -4,7 +4,6 @@ import { IWorkoutResult, IDtoWorkout, IDtoWorkoutChange } from "@/types";
 
 export function useWorkouts(week_id: number) {
    const treker = useTreker();
-
    const {
       items: workouts,
       deleteItem: deleteWorkout,
@@ -21,7 +20,6 @@ export function useWorkouts(week_id: number) {
       parentId: week_id,
       entityName: "тренировки",
    });
-
    return {
       workouts,
       deleteWorkout,

@@ -4,7 +4,6 @@ import { IDtoExerciseCatalog, IDtoExerciseCatalogChange, IExerciseCatalogResult 
 
 export function useExerciseCatalog() {
    const treker = useTreker();
-
    const {
       items: exerciseCatalog,
       deleteItem: deleteFromExerciseCatalog,
@@ -20,7 +19,6 @@ export function useExerciseCatalog() {
       change: (dto) => treker!.changeExerciseCatalog(dto),
       entityName: "каталога",
    });
-
    return {
       exerciseCatalog,
       deleteFromExerciseCatalog,
