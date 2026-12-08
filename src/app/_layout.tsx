@@ -1,6 +1,6 @@
 import { View } from "react-native";
 import { Stack } from "expo-router";
-import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaProvider, initialWindowMetrics, useSafeAreaInsets } from "react-native-safe-area-context";
 import { TrekerProvider } from "@/context/TrekerContext";
 import { ThemeProvider, useStyles } from "@/context/ThemeContext";
 import { useEffect } from "react";
@@ -36,7 +36,7 @@ function ThemedStack() {
 
 export default function RootLayout() {
    return (
-      <SafeAreaProvider>
+      <SafeAreaProvider initialMetrics={initialWindowMetrics}>
          <ThemeProvider>
             <TrekerProvider>
                <ThemedStack />

@@ -1,5 +1,5 @@
 import { View, Text, Pressable, Modal, StyleSheet } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useStyles } from "@/context/ThemeContext";
 import { useKeyboardHeight } from "@/hooks/useKeyboardHeight";
 
@@ -11,7 +11,9 @@ interface CustomModalProps {
    submit?: { title: string; onPress: () => void; disabled?: boolean };
 }
 
-export default function CustomModal({ visible, title, onClose, children, submit }: CustomModalProps) {
+type ModalContentProps = Omit<CustomModalProps, "visible">;
+
+function ModalContent({ title, onClose, children, submit }: ModalContentProps) {
    const { COLORS, MODAL_STYLES } = useStyles();
    const keyboardHeight = useKeyboardHeight();
    const insets = useSafeAreaInsets();
@@ -31,35 +33,52 @@ export default function CustomModal({ visible, title, onClose, children, submit 
    });
 
    return (
-      <Modal visible={visible} transparent animationType="slide" statusBarTranslucent onRequestClose={onClose}>
-         <View style={[MODAL_STYLES.overlay, { paddingBottom: bottomOffset }]}>
-            <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
-            <View style={MODAL_STYLES.modal}>
-               <View style={MODAL_STYLES.indicatorContainer}>
-                  <View style={MODAL_STYLES.indicator} />
-               </View>
-               <View style={styles.header}>
-                  <Text style={MODAL_STYLES.title}>{title}</Text>
-                  <Pressable
-                     onPress={onClose}
-                     hitSlop={12}
-                     style={({ pressed }) => [styles.closeButton, pressed && styles.closeButtonPressed]}
-                  >
-                     <Text style={styles.closeText}>×</Text>
-                  </Pressable>
-               </View>
-               {children}
-               {submit && (
-                  <Pressable
-                     style={[MODAL_STYLES.createButton, submit.disabled && MODAL_STYLES.createButtonDisabled]}
-                     onPress={submit.onPress}
-                     disabled={submit.disabled}
-                  >
-                     <Text style={MODAL_STYLES.createButtonText}>{submit.title}</Text>
-                  </Pressable>
-               )}
+      <View style={[MODAL_STYLES.overlay, { paddingBottom: bottomOffset }]}>
+         <Pressable style={[StyleSheet.absoluteFill, { zIndex: -1 }]} onPress={onClose} />
+         <View style={MODAL_STYLES.modal}>
+            <View style={MODAL_STYLES.indicatorContainer}>
+               <View style={MODAL_STYLES.indicator} />
             </View>
+            <View style={styles.header}>
+               <Text style={MODAL_STYLES.title}>{title}</Text>
+               <Pressable
+                  onPress={onClose}
+                  hitSlop={12}
+                  style={({ pressed }) => [styles.closeButton, pressed && styles.closeButtonPressed]}
+               >
+                  <Text style={styles.closeText}>×</Text>
+               </Pressable>
+            </View>
+            {children}
+            {submit && (
+               <Pressable
+                  style={[MODAL_STYLES.createButton, submit.disabled && MODAL_STYLES.createButtonDisabled]}
+                  onPress={submit.onPress}
+                  disabled={submit.disabled}
+               >
+                  <Text style={MODAL_STYLES.createButtonText}>{submit.title}</Text>
+               </Pressable>
+            )}
          </View>
+      </View>
+   );
+}
+
+export default function CustomModal({ visible, ...props }: CustomModalProps) {
+   return (
+      <Modal
+         visible={visible}
+         transparent
+         animationType="slide"
+         statusBarTranslucent
+         navigationBarTranslucent
+         onRequestClose={props.onClose}
+      >
+         {/* Модалка живёт в отдельном нативном окне, поэтому инсеты нужно
+             измерять внутри неё — иначе на Android шторка уезжает под системную навигацию. */}
+         <SafeAreaProvider>
+            <ModalContent {...props} />
+         </SafeAreaProvider>
       </Modal>
    );
 }

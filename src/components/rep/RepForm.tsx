@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type ComponentRef } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { IDtoRep, IDtoRepChange, IRepResult } from "@/types";
 import { useStyles } from "@/context/ThemeContext";
@@ -15,6 +15,7 @@ export default function RepForm({ lastRep, editing, onCreate, onChange, onCancel
    const [open, setOpen] = useState(false);
    const [weight, setWeight] = useState("");
    const [reps, setReps] = useState("");
+   const weightRef = useRef<ComponentRef<typeof TextInput>>(null);
    const { FORM_STYLES, COLORS } = useStyles();
 
    useEffect(() => {
@@ -23,6 +24,14 @@ export default function RepForm({ lastRep, editing, onCreate, onChange, onCancel
       setReps(String(editing.reps));
       setOpen(true);
    }, [editing]);
+
+   // autoFocus в релизной сборке Android часто срабатывает до готовности окна
+   // и клавиатура не появляется. Фокусируем поле вручную после монтирования формы.
+   useEffect(() => {
+      if (!open) return;
+      const timer = setTimeout(() => weightRef.current?.focus(), 150);
+      return () => clearTimeout(timer);
+   }, [open, editing]);
 
    function openForm() {
       setWeight(lastRep?.weight != null ? String(lastRep.weight) : "");
@@ -59,6 +68,7 @@ export default function RepForm({ lastRep, editing, onCreate, onChange, onCancel
          <View style={FORM_STYLES.row}>
             <View style={[FORM_STYLES.field, FORM_STYLES.flex]}>
                <TextInput
+                  ref={weightRef}
                   style={FORM_STYLES.input}
                   value={weight}
                   onChangeText={(v) => setWeight(v.replace(/[^0-9.,]/g, ""))}
@@ -66,7 +76,6 @@ export default function RepForm({ lastRep, editing, onCreate, onChange, onCancel
                   placeholderTextColor={COLORS.textSecondary}
                   keyboardType="decimal-pad"
                   selectTextOnFocus
-                  autoFocus
                />
                <Text style={FORM_STYLES.secondaryText}>кг</Text>
             </View>
