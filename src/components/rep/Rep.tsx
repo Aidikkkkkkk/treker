@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, Text, View } from "react-native";
+import { KeyboardAvoidingView, Text, View } from "react-native";
 import { useRep } from "@/hooks/useRep";
 import { IDtoRepChange } from "@/types";
 import CustomBackButton from "../global/CustomBackButton";
@@ -17,7 +17,7 @@ export default function Rep({ exercise_id }: RepProps) {
    const { SCREEN_STYLES } = useStyles();
 
    return (
-      <KeyboardAvoidingView style={SCREEN_STYLES.keyboardView} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <KeyboardAvoidingView style={SCREEN_STYLES.keyboardView} behavior="padding">
          <View style={SCREEN_STYLES.content}>
             <View style={SCREEN_STYLES.header}>
                <CustomBackButton />
