@@ -66,13 +66,9 @@ export class TrekerService {
       }
    }
    async createExercise(dto: IDtoExercise) {
-      const validateNameExercise = String(dto.nameExercise).trim();
-      if (!validateNameExercise) {
-         throw new ServiceError("Название упражнения не может быть пустым");
-      }
       const validatedDto = {
          workout_id: this.validateNumber(dto.workout_id),
-         nameExercise: validateNameExercise,
+         exercise_catalog_id: this.validateNumber(dto.exercise_catalog_id),
       };
       try {
          return await this.trekerRepository.insertToExercise(validatedDto);
@@ -94,21 +90,24 @@ export class TrekerService {
       }
    }
    async createExerciseCatalog(dto: IDtoExerciseCatalog) {
-      const validateNameExercise = String(dto.nameExercise).trim();
-      if (!validateNameExercise) {
+      const nameExercise = String(dto.nameExercise).trim();
+      if (!nameExercise) {
          throw new ServiceError("Название упражнения не может быть пустым");
       }
-      const validatedDto = {
-         nameExercise: validateNameExercise,
-      };
       try {
-         const isName = await this.trekerRepository.getRowExerciseCatalogByName(validatedDto.nameExercise);
-         if (isName) throw new ServiceError("Упражнение с таким названием уже есть в каталоге");
+         const existing = await this.trekerRepository.getRowExerciseCatalogByName(nameExercise);
+         if (existing) {
+            throw new ServiceError(
+               "Упражнение с таким названием уже есть в каталоге",
+               `«${nameExercise}» уже существует`,
+            );
+         }
       } catch (error) {
+         if (error instanceof ServiceError) throw error;
          this.handleError("Не удалось проверить каталог упражнений", error);
       }
       try {
-         return await this.trekerRepository.insertToExerciseCatalog(validatedDto);
+         return await this.trekerRepository.insertToExerciseCatalog({ nameExercise });
       } catch (error) {
          this.handleError("Не удалось добавить упражнение в каталог", error);
       }
@@ -150,6 +149,14 @@ export class TrekerService {
          return await this.trekerRepository.getAllRowsExerciseCatalog();
       } catch (error) {
          this.handleError("Не удалось получить каталог упражнений", error);
+      }
+   }
+   async getExerciseCatalogUsage(id: number) {
+      const validatedId = this.validateNumber(id);
+      try {
+         return await this.trekerRepository.getExerciseCatalogUsage(validatedId);
+      } catch (error) {
+         this.handleError("Не удалось получить информацию об упражнении", error);
       }
    }
    async deleteWorkout(id: number) {
@@ -216,13 +223,9 @@ export class TrekerService {
       }
    }
    async changeExercise(dto: IDtoExerciseChange) {
-      const validateNameExercise = String(dto.nameExercise).trim();
-      if (!validateNameExercise) {
-         throw new ServiceError("Название упражнения не может быть пустым");
-      }
       const validatedDto: IDtoExerciseChange = {
          id: this.validateNumber(dto.id),
-         nameExercise: validateNameExercise,
+         exercise_catalog_id: this.validateNumber(dto.exercise_catalog_id),
       };
       try {
          return await this.trekerRepository.changeDataExercise(validatedDto);
@@ -243,16 +246,25 @@ export class TrekerService {
       }
    }
    async changeExerciseCatalog(dto: IDtoExerciseCatalogChange) {
-      const validateNameExercise = String(dto.nameExercise).trim();
-      if (!validateNameExercise) {
+      const nameExercise = String(dto.nameExercise).trim();
+      if (!nameExercise) {
          throw new ServiceError("Название упражнения не может быть пустым");
       }
-      const validatedDto: IDtoExerciseCatalogChange = {
-         id: this.validateNumber(dto.id),
-         nameExercise: validateNameExercise,
-      };
+      const id = this.validateNumber(dto.id);
       try {
-         return await this.trekerRepository.changeDataExerciseCatalog(validatedDto);
+         const existing = await this.trekerRepository.getRowExerciseCatalogByName(nameExercise);
+         if (existing && existing.id !== id) {
+            throw new ServiceError(
+               "Упражнение с таким названием уже есть в каталоге",
+               `«${nameExercise}» уже существует`,
+            );
+         }
+      } catch (error) {
+         if (error instanceof ServiceError) throw error;
+         this.handleError("Не удалось проверить каталог упражнений", error);
+      }
+      try {
+         return await this.trekerRepository.changeDataExerciseCatalog({ id, nameExercise });
       } catch (error) {
          this.handleError("Не удалось изменить упражнение в каталоге", error);
       }

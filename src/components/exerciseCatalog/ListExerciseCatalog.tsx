@@ -1,10 +1,15 @@
 import { View, Text } from "react-native";
 import List from "../global/CustomList";
-import { IExerciseCatalogResult, BaseListProps } from "@/types";
-import ConfirmDelete from "../global/ConfirmDelete";
+import { IExerciseCatalogResult } from "@/types";
 import { useStyles } from "@/context/ThemeContext";
 
-export default function ListExerciseCatalog({ items, onDelete, onEdit }: BaseListProps<IExerciseCatalogResult>) {
+interface ListExerciseCatalogProps {
+   items: IExerciseCatalogResult[];
+   onDelete: (item: IExerciseCatalogResult) => void;
+   onEdit?: (item: IExerciseCatalogResult) => void;
+}
+
+export default function ListExerciseCatalog({ items, onDelete, onEdit }: ListExerciseCatalogProps) {
    const { LIST_ITEM_STYLES } = useStyles();
    function renderItem({ item }: { item: IExerciseCatalogResult }) {
       return (
@@ -19,7 +24,7 @@ export default function ListExerciseCatalog({ items, onDelete, onEdit }: BaseLis
          keyExtractor={(item) => item.id.toString()}
          renderItem={renderItem}
          onEdit={onEdit}
-         onDelete={(item) => ConfirmDelete(item, "упражнение из каталога", onDelete)}
+         onDelete={onDelete}
       />
    );
 }

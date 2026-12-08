@@ -27,5 +27,6 @@ export function useExerciseCatalog() {
       setShowCreate,
       loadExerciseCatalog,
       changeExerciseCatalog,
+      getExerciseCatalogUsage: (id: number) => treker!.getExerciseCatalogUsage(id),
    };
 }

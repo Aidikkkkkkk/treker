@@ -30,6 +30,12 @@ export interface IExerciseCatalogResult {
    nameExercise: string;
 }
 
+export interface IExerciseCatalogUsage {
+   exercises: number;
+   workouts: number;
+   reps: number;
+}
+
 export interface IDtoWeek {
    intensity: "light" | "heavy";
 }

@@ -10,6 +10,7 @@ import {
    IDtoWeek,
    IWeekResult,
    IExerciseCatalogResult,
+   IExerciseCatalogUsage,
    IDtoExerciseCatalogChange,
    IDtoExerciseChange,
    IDtoRepChange,
@@ -34,9 +35,9 @@ export class TrekerRepository {
       return result.lastInsertRowId;
    }
    async insertToExercise(dto: IDtoExercise) {
-      const result = await this.db.runAsync(`INSERT INTO exercise (workout_id,nameExercise) VALUES (?, ?)`, [
+      const result = await this.db.runAsync(`INSERT INTO exercise (workout_id, exercise_catalog_id) VALUES (?, ?)`, [
          dto.workout_id,
-         dto.nameExercise,
+         dto.exercise_catalog_id,
       ]);
       return result.lastInsertRowId;
    }
@@ -108,6 +109,19 @@ export class TrekerRepository {
          nameExercise,
       ])) as IExerciseCatalogResult | null;
    }
+   async getExerciseCatalogUsage(id: number) {
+      const usage = await this.db.getFirstAsync<IExerciseCatalogUsage>(
+         `SELECT
+            COUNT(DISTINCT e.id) AS exercises,
+            COUNT(DISTINCT e.workout_id) AS workouts,
+            COUNT(r.id) AS reps
+         FROM exercise AS e
+         LEFT JOIN rep AS r ON r.exercise_id = e.id
+         WHERE e.exercise_catalog_id = ?`,
+         [id],
+      );
+      return usage ?? { exercises: 0, workouts: 0, reps: 0 };
+   }
    async deleteWeek(id: number) {
       return await this.db.runAsync("DELETE FROM week WHERE id = ?", [id]);
    }
@@ -130,7 +144,10 @@ export class TrekerRepository {
       return await this.db.runAsync("UPDATE workout SET dateWorkout = ? WHERE id = ?", [dto.dateWorkout, dto.id]);
    }
    async changeDataExercise(dto: IDtoExerciseChange) {
-      return await this.db.runAsync("UPDATE exercise SET nameExercise = ? WHERE id = ?", [dto.nameExercise, dto.id]);
+      return await this.db.runAsync("UPDATE exercise SET exercise_catalog_id = ? WHERE id = ?", [
+         dto.exercise_catalog_id,
+         dto.id,
+      ]);
    }
    async changeDataExerciseCatalog(dto: IDtoExerciseCatalogChange) {
       return await this.db.runAsync("UPDATE exercise_catalog SET nameExercise = ? WHERE id = ?", [
