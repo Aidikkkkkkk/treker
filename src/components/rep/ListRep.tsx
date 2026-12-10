@@ -3,7 +3,7 @@ import { useStyles } from "@/context/ThemeContext";
 import { BaseListProps, IRepResult } from "@/types";
 import CustomList from "../global/CustomList";
 import ConfirmDelete from "../global/ConfirmDelete";
-import { formatStaticTime, formatDuration } from "./timer";
+import { formatStaticTime } from "./timer";
 
 export default function ListRep({ items, onDelete, onEdit }: BaseListProps<IRepResult>) {
    const { LIST_ITEM_STYLES } = useStyles();
@@ -16,8 +16,7 @@ export default function ListRep({ items, onDelete, onEdit }: BaseListProps<IRepR
             <Text style={LIST_ITEM_STYLES.secondary}>
                {item.weight} кг на {item.reps} повторений
             </Text>
-            <Text>Выполнен в {completedAt}</Text>
-            <Text>Отдых : {formatDuration(Date.now() - new Date(item.time).getTime())}</Text>
+            <Text style={LIST_ITEM_STYLES.secondary}>Выполнен в {completedAt}</Text>
          </View>
       );
    }
