@@ -1,39 +1,41 @@
 {
-   "expo": {
-      "name": "treker",
-      "slug": "treker",
-      "version": "1.0.0",
-      "orientation": "portrait",
-      "scheme": "treker",
-      "userInterfaceStyle": "dark",
-      "icon": "./assets/icon.png",
-      "android": {
-         "package": "com.anonymous.treker",
-         "adaptiveIcon": {
-            "foregroundImage": "./assets/icon.png",
-            "backgroundColor": "#000000"
-         }
-      },
-      "plugins": [
-         [
-            "expo-sqlite",
-            {
-               "enableFTS": true,
-               "useSQLCipher": true,
-               "android": {
-                  "enableFTS": false,
-                  "useSQLCipher": false
-               }
-            }
-         ],
-         [
-            "expo-file-system",
-            {
-               "supportsOpeningDocumentsInPlace": true,
-               "enableFileSharing": true
-            }
-         ],
-         "@react-native-community/datetimepicker"
-      ]
-   }
+  "expo": {
+    "name": "treker",
+    "slug": "treker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "treker",
+    "userInterfaceStyle": "dark",
+    "icon": "./assets/icon.png",
+    "android": {
+      "package": "com.anonymous.treker",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#000000"
+      }
+    },
+    "plugins": [
+      [
+        "expo-sqlite",
+        {
+          "enableFTS": true,
+          "useSQLCipher": true,
+          "android": {
+            "enableFTS": false,
+            "useSQLCipher": false
+          }
+        }
+      ],
+      [
+        "expo-file-system",
+        {
+          "supportsOpeningDocumentsInPlace": true,
+          "enableFileSharing": true
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      "expo-router",
+      "expo-status-bar"
+    ]
+  }
 }
