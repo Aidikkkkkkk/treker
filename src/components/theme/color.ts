@@ -28,7 +28,7 @@ export function hexToHue(hex: string): number {
    return Math.round(wrap(h * 60));
 }
 
-export function hslToHex(h: number, s: number, l: number) {
+function hslToHex(h: number, s: number, l: number) {
    h = wrap(h);
    s = Math.max(0, Math.min(100, s));
    l = Math.max(0, Math.min(100, l));
@@ -59,14 +59,14 @@ function luminance(hex: string) {
    return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
 }
 
-export function contrastRatio(a: string, b: string) {
+function contrastRatio(a: string, b: string) {
    const l1 = luminance(a);
    const l2 = luminance(b);
 
    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
-export function contrastText(background: string) {
+function contrastText(background: string) {
    const white = "#FFFFFF";
    const black = "#111111";
 

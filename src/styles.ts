@@ -25,31 +25,7 @@ export const DARK_COLORS = {
 };
 const COLORS = DARK_COLORS;
 export type Palette = typeof COLORS;
-export type Token = keyof typeof COLORS;
 
-export const LABELS: Record<Token, string> = {
-   background: "Фон экрана",
-   surface: "Карточки",
-   surfaceMuted: "Поля ввода",
-   border: "Рамки",
-   textPrimary: "Основной текст",
-   textSecondary: "Подписи",
-   textOnAccent: "Текст на кнопке",
-   accent: "Кнопки",
-   accentPressed: "Кнопки при нажатии",
-   accentSoft: "Мягкий фон акцента",
-   purple: "Второй цвет",
-   purpleSoft: "Фон второго цвета",
-   heavy: "Текст тяжёлой недели",
-   heavySoft: "Фон тяжёлой недели",
-   light: "Текст лёгкой недели",
-   lightSoft: "Фон лёгкой недели",
-   danger: "Удаление",
-   dangerSoft: "Фон удаления",
-   iconMuted: "Неактивные иконки",
-   handle: "Полоска окна",
-   overlay: "Затемнение",
-};
 export function makeStyles(colors: Palette) {
    const SCREEN_STYLES = StyleSheet.create({
       content: {

@@ -86,15 +86,15 @@ export interface IDtoExerciseCatalogChange {
    id: number;
    nameExercise: string;
 }
-export interface BaseModalProps {
+interface BaseModalProps {
    visible: boolean;
    onClose: () => void;
 }
-export type CreateModalProps<TCreate> = BaseModalProps & {
+type CreateModalProps<TCreate> = BaseModalProps & {
    mode: "create";
    onCreate: (dto: TCreate) => void;
 };
-export type EditModalProps<TEdit> = BaseModalProps & {
+type EditModalProps<TEdit> = BaseModalProps & {
    mode: "edit";
    initialData: TEdit;
    onChange: (dto: TEdit) => void;

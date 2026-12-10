@@ -7,11 +7,22 @@
       "scheme": "treker",
       "userInterfaceStyle": "dark",
       "icon": "./assets/icon.png",
-      "splash": {
-         "image": "./assets/background.png",
-         "resizeMode": "contain"
+      "android": {
+         "package": "com.anonymous.treker",
+         "adaptiveIcon": {
+            "foregroundImage": "./assets/icon.png",
+            "backgroundColor": "#000000"
+         }
       },
       "plugins": [
+         [
+            "expo-splash-screen",
+            {
+               "image": "./assets/background.png",
+               "resizeMode": "contain",
+               "backgroundColor": "#000000"
+            }
+         ],
          [
             "expo-sqlite",
             {
@@ -31,9 +42,6 @@
             }
          ],
          "@react-native-community/datetimepicker"
-      ],
-      "android": {
-         "package": "com.anonymous.treker"
-      }
+      ]
    }
 }
