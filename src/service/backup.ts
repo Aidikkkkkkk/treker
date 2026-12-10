@@ -1,6 +1,5 @@
 import { File, Directory, PickSingleFileResult, Paths } from "expo-file-system";
 import { ServiceError } from "./errorHandler";
-import { DATABASE_NAME } from "./model";
 
 interface TempBackupFile {
    fileName: string;
@@ -15,14 +14,18 @@ export class BackupService {
    async pickFile(): Promise<PickSingleFileResult | undefined> {
       try {
          const file = await File.pickFileAsync();
-         console.log(file);
          if (!file) return;
          return file;
       } catch (error) {
          throw new Error("Не удалось выбрать файл");
       }
    }
-   async exportFile(bytes: Uint8Array): Promise<boolean> {
+   async exportFile(bytes: Uint8Array, fileNameByUser: string): Promise<boolean> {
+      const valFileNameByUser = fileNameByUser
+         .replace(/[^a-zA-Zа-яА-ЯёЁ0-9\s]/g, "")
+         .replace(/\s+/g, " ")
+         .trim()
+         .slice(0, 10);
       let targetDir: Directory;
       try {
          targetDir = await Directory.pickDirectoryAsync();
@@ -30,11 +33,10 @@ export class BackupService {
          return false;
       }
       try {
-         const backupFile = targetDir.createFile(`${DATABASE_NAME}.db.backup`, "application/octet-stream");
+         const backupFile = targetDir.createFile(`${valFileNameByUser}.db.backup`, "application/octet-stream");
          await backupFile.write(bytes);
          return true;
       } catch (error) {
-         console.error(error, "in exportfile");
          this.handleError("Не удалось создать бэкап", error);
       }
    }
@@ -57,7 +59,6 @@ export class BackupService {
          };
       } catch (error) {
          if (tempFile.exists) tempFile.delete();
-         console.error(error, "in prepareTempBackup");
          this.handleError("Не удалось подготовить файл бэкапа", error);
       }
    }

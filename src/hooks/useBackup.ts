@@ -20,11 +20,11 @@ export function useBackup() {
          });
       }
    }
-   async function handlerExport(): Promise<"done" | "cancelled" | "error"> {
+   async function handlerExport(fileNameByUser: string): Promise<"done" | "cancelled" | "error"> {
       if (!treker) return "error";
       try {
          const bytes = await treker.serializeDb();
-         const saved = await backupService.exportFile(bytes);
+         const saved = await backupService.exportFile(bytes, fileNameByUser);
          return saved ? "done" : "cancelled";
       } catch (error) {
          handleError(error);

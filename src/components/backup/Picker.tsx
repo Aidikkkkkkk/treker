@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View, Text, StyleSheet, ActivityIndicator, Alert } from "react-native";
+import { View, Text, TextInput, StyleSheet, ActivityIndicator, Alert } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useBackup } from "@/hooks/useBackup";
 import { reloadAsync } from "expo-updates";
@@ -11,6 +11,7 @@ export default function Picker() {
    const { handlerImport, handlerExport } = useBackup();
    const [loading, setLoading] = useState(false);
    const { COLORS } = useStyles();
+   const [fileName, setFileName] = useState<string>("");
 
    const handleImport = async () => {
       if (loading) return;
@@ -38,7 +39,7 @@ export default function Picker() {
       if (loading) return;
       setLoading(true);
       try {
-         await handlerExport();
+         await handlerExport(fileName.length > 0 ? fileName : "my_backup");
          Alert.alert("Готово", "Резервная копия сохранена");
       } finally {
          setLoading(false);
@@ -57,6 +58,23 @@ export default function Picker() {
                Сохраните файл с тренировками на устройство или восстановите данные из ранее созданной копии.
             </Text>
          </View>
+
+         <TextInput
+            value={fileName}
+            onChangeText={setFileName}
+            placeholder="Имя файла"
+            placeholderTextColor={COLORS.textSecondary}
+            editable={!loading}
+            style={[
+               styles.input,
+               {
+                  color: COLORS.textPrimary,
+                  backgroundColor: COLORS.surface,
+                  borderColor: COLORS.border,
+               },
+            ]}
+         />
+
          <View style={[styles.actions, loading && styles.actionsDisabled]}>
             <CustomButtonIcon
                title="Экспортировать резервную копию"
@@ -72,6 +90,7 @@ export default function Picker() {
                style={{ backgroundColor: COLORS.light }}
             />
          </View>
+
          {loading && (
             <View style={styles.loaderContainer}>
                <ActivityIndicator size="small" color={COLORS.accent} />
@@ -112,6 +131,13 @@ const styles = StyleSheet.create({
       fontSize: 14,
       textAlign: "center",
       lineHeight: 20,
+   },
+   input: {
+      height: 48,
+      borderRadius: 14,
+      borderWidth: 1,
+      paddingHorizontal: 14,
+      fontSize: 15,
    },
    actions: {
       gap: 12,
