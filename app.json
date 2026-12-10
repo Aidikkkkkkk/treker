@@ -16,14 +16,6 @@
       },
       "plugins": [
          [
-            "expo-splash-screen",
-            {
-               "image": "./assets/background.png",
-               "resizeMode": "contain",
-               "backgroundColor": "#000000"
-            }
-         ],
-         [
             "expo-sqlite",
             {
                "enableFTS": true,

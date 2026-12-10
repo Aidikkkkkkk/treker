@@ -1,6 +1,5 @@
 import { View, Text, Image, StyleSheet } from "react-native";
 import { useStyles } from "@/context/ThemeContext";
-import GithubSticker from "./GithubSticker";
 import CustomBackButton from "../global/CustomBackButton";
 import { Link } from "expo-router";
 
@@ -44,9 +43,16 @@ export default function Header() {
                </View>
             </View>
             <View style={styles.githubBlock}>
-               <GithubSticker />
+               <View style={[styles.avatarFrame, themed.avatarFrame]}>
+                  <Image
+                     source={require("../../../assets/githubAvatar.webp")}
+                     style={styles.avatar}
+                     resizeMode="cover"
+                  />
+               </View>
                <Text style={[styles.githubTitle, themed.githubTitle]}>GitHub</Text>
                <Text style={[styles.githubSubtitle, themed.githubSubtitle]}>Исходный код проекта</Text>
+
                <Link
                   style={[styles.repositoryLink, themed.repositoryLink]}
                   href="https://github.com/Aidikkkkkkk/treker"
@@ -110,7 +116,7 @@ const styles = StyleSheet.create({
    avatarWrapper: {
       width: 142,
       height: 142,
-      justifyContent: "center",
+      justifyContent: "space-between",
       alignItems: "center",
    },
    avatarShadow: {
