@@ -80,12 +80,11 @@ export function makeStyles(colors: Palette) {
       row: {
          flexDirection: "column",
          alignItems: "flex-start",
-         gap: 3,
          paddingRight: 36,
       },
       title: { color: colors.textPrimary, fontSize: 17, fontWeight: "700" },
       secondary: { color: colors.textSecondary, fontSize: 13, fontWeight: "500" },
-      badge: { paddingHorizontal: 11, paddingVertical: 5, borderRadius: 24 },
+      badge: { paddingHorizontal: 11, paddingVertical: 3, borderRadius: 24 },
       heavyBadge: { backgroundColor: colors.heavySoft },
       lightBadge: { backgroundColor: colors.lightSoft },
       badgeText: { fontSize: 12, fontWeight: "700" },

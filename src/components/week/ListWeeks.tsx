@@ -22,7 +22,14 @@ export default function ListWeeks({ items, onDelete, onEdit }: BaseListProps<IWe
    function renderWeek({ item, index }: { item: IWeekResult; index: number }) {
       const isHeavy = item.intensity === "heavy";
       return (
-         <View style={LIST_ITEM_STYLES.row}>
+         <View
+            style={{
+               flexDirection: "row",
+               alignItems: "flex-start",
+               paddingRight: 36,
+               justifyContent: "space-between",
+            }}
+         >
             <View style={{ gap: 4 }}>
                <Text style={LIST_ITEM_STYLES.title}>Неделя {items.length - index}</Text>
                <Text style={{ fontSize: 13, color: "#6B7280" }}>{formatDateRange(item.minDate, item.maxDate)}</Text>
