@@ -8,7 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates python3 build-essential \
     && rm -rf /var/lib/apt/lists/*
 
-# Версии под ваш Expo SDK (проверьте после expo prebuild в android/build.gradle)
+
 ARG CMDLINE_TOOLS_VERSION=15859902
 ARG ANDROID_PLATFORM=36
 ARG ANDROID_BUILD_TOOLS=36.0.0
@@ -26,7 +26,6 @@ RUN mkdir -p ${ANDROID_HOME}/cmdline-tools \
     && mv cmdline-tools ${ANDROID_HOME}/cmdline-tools/latest \
     && rm commandlinetools-linux-${CMDLINE_TOOLS_VERSION}_latest.zip
 
-# Установка пакетов, затем принятие лицензий уже для них
 RUN yes | sdkmanager --sdk_root=${ANDROID_HOME} \
       "platform-tools" \
       "platforms;android-${ANDROID_PLATFORM}" \
@@ -34,7 +33,6 @@ RUN yes | sdkmanager --sdk_root=${ANDROID_HOME} \
       "ndk;${ANDROID_NDK}" \
     ; yes | sdkmanager --sdk_root=${ANDROID_HOME} --licenses
 
-# Gradle: больше памяти, без демона (в контейнере он не нужен)
 RUN mkdir -p /root/.gradle && printf '%s\n' \
     "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g" \
     "org.gradle.daemon=false" \
