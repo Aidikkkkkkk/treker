@@ -52,7 +52,7 @@ export default function Body() {
       quoteTitle: { color: COLORS.textPrimary },
       quoteText: { color: COLORS.textSecondary },
       techChip: { backgroundColor: COLORS.textPrimary },
-      techText: { color: COLORS.textSecondary },
+      techText: { color: COLORS.accent },
    });
 
    return (
@@ -127,7 +127,8 @@ export default function Body() {
                ))}
             </View>
             <Text style={[styles.techDescription, themed.storyText]}>
-               Разработка и локальная сборка Android-приложения с использованием Expo.
+               Разработка провадилась на React Native с помощью фраемворка Expo. Сборка происходила локально в Docker
+               контейнере.
             </Text>
          </View>
       </>
