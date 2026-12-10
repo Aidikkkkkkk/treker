@@ -1,4 +1,4 @@
-import { View, Text } from "react-native";
+import { View, Text, StyleSheet } from "react-native";
 import CustomCreateButton from "../global/CustomCreateButton";
 import CustomBackButton from "../global/CustomBackButton";
 import ListWorkouts from "./ListWorkouts";
@@ -13,16 +13,23 @@ interface WorkoutProps {
 }
 
 export default function Workout({ week_id }: WorkoutProps) {
-   const { SCREEN_STYLES, LIST_ITEM_STYLES } = useStyles();
+   const { SCREEN_STYLES, COLORS } = useStyles();
    const { workouts, createWorkout, changeWorkout, deleteWorkout } = useWorkouts(week_id);
    const modal = useEntityModal<IDtoWorkoutChange>();
    const isHeavy = workouts[0]?.intensity === "heavy";
    return (
       <View style={SCREEN_STYLES.content}>
-         <View style={SCREEN_STYLES.header}>
-            <CustomBackButton />
-            <Text style={SCREEN_STYLES.title}>Тренировки</Text>
-            <Text style={{ fontSize: 14 }}>{isHeavy ? "тяжёлой" : "лёгкой"} недели</Text>
+         <View style={[SCREEN_STYLES.header, styles.header]}>
+            <View style={styles.backButton}>
+               <CustomBackButton />
+            </View>
+
+            <View style={styles.titleWrap}>
+               <Text style={[SCREEN_STYLES.title, styles.title]}>Тренировки</Text>
+               <Text style={[styles.subtitle, { color: isHeavy ? COLORS.heavy : COLORS.light }]}>
+                  {isHeavy ? "тяжёлой недели" : "лёгкой недели"}
+               </Text>
+            </View>
          </View>
          <ListWorkouts items={workouts} onDelete={deleteWorkout} onEdit={modal.openEdit} />
          <CustomCreateButton title="+ Новая тренировка" onPress={modal.openCreate} />
@@ -46,3 +53,26 @@ export default function Workout({ week_id }: WorkoutProps) {
       </View>
    );
 }
+const styles = StyleSheet.create({
+   header: {
+      justifyContent: "center",
+   },
+   backButton: {
+      position: "absolute",
+      left: 0,
+      zIndex: 1,
+   },
+   titleWrap: {
+      alignItems: "center",
+      paddingHorizontal: 48,
+      gap: 2,
+   },
+   title: {
+      textAlign: "center",
+   },
+   subtitle: {
+      fontSize: 16,
+      fontWeight: "700",
+      textAlign: "center",
+   },
+});
