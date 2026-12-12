@@ -43,6 +43,9 @@ export default function ExerciseModal(props: ExerciseModalProps) {
    }
 
    const isEditing = props.mode === "edit";
+   const catalog = [...props.catalog].sort((a, b) =>
+      a.nameExercise.localeCompare(b.nameExercise, "ru", { sensitivity: "base" }),
+   );
 
    return (
       <CustomModal
@@ -58,7 +61,7 @@ export default function ExerciseModal(props: ExerciseModalProps) {
                showsVerticalScrollIndicator={false}
                keyboardShouldPersistTaps="handled"
             >
-               {props.catalog.map((item) => {
+               {catalog.map((item) => {
                   const isSelected = selectedId === item.id;
                   return (
                      <Pressable
