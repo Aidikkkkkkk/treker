@@ -5,7 +5,11 @@ import { BaseListProps, IExerciseResult } from "@/types";
 import ConfirmDelete from "../global/ConfirmDelete";
 import { useStyles } from "@/context/ThemeContext";
 
-export default function ListExercise({ items, onDelete, onEdit }: BaseListProps<IExerciseResult>) {
+type ListExerciseProps = BaseListProps<IExerciseResult> & {
+   onInfo: (item: IExerciseResult) => void;
+};
+
+export default function ListExercise({ items, onDelete, onEdit, onInfo }: ListExerciseProps) {
    const { LIST_ITEM_STYLES } = useStyles();
    function renderExercise({ item, index }: { item: IExerciseResult; index: number }) {
       return (
@@ -21,6 +25,7 @@ export default function ListExercise({ items, onDelete, onEdit }: BaseListProps<
          data={items}
          keyExtractor={(item) => item.id.toString()}
          renderItem={renderExercise}
+         onInfo={onInfo}
          onEdit={onEdit}
          onDelete={(item) => ConfirmDelete(item, "упражнение", onDelete)}
          onPress={(item) => router.push({ pathname: "./RepScreen", params: { exercise_id: item.id } })}

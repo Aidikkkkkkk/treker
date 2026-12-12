@@ -1,4 +1,5 @@
 import { FlatList, Pressable, StyleSheet, View, ListRenderItem, Text } from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useStyles } from "@/context/ThemeContext";
 
 type ListProps<T> = {
@@ -7,6 +8,7 @@ type ListProps<T> = {
    keyExtractor: (item: T) => string;
    onDelete?: (item: T) => void;
    onEdit?: (item: T) => void;
+   onInfo?: (item: T) => void;
    onPress?: (item: T) => void;
    contentContainerStyle?: object;
 };
@@ -33,11 +35,13 @@ export default function CustomList<T>({
    keyExtractor,
    onDelete,
    onEdit,
+   onInfo,
    onPress,
    contentContainerStyle,
 }: ListProps<T>) {
    const { COLORS } = useStyles();
-   const buttonsCount = (onDelete ? 1 : 0) + (onEdit ? 1 : 0);
+   const buttonsCount = (onDelete ? 1 : 0) + (onEdit ? 1 : 0) + (onInfo ? 1 : 0);
+   const infoBtnRight = 10 + (onDelete ? 36 : 0) + (onEdit ? 36 : 0);
 
    const styles = StyleSheet.create({
       list: { flexGrow: 1, justifyContent: "flex-start", paddingTop: 12, paddingBottom: 12 },
@@ -69,8 +73,10 @@ export default function CustomList<T>({
       },
       deleteBtn: { right: 10 },
       editBtn: { right: onDelete ? 46 : 10 },
+      infoBtn: { right: infoBtnRight },
       deleteBtnPressed: { backgroundColor: COLORS.dangerSoft },
       editBtnPressed: { backgroundColor: COLORS.border },
+      infoBtnPressed: { backgroundColor: COLORS.accentSoft },
       editText: { color: COLORS.iconMuted, fontSize: 14 },
    });
 
@@ -94,6 +100,21 @@ export default function CustomList<T>({
                      style={({ pressed }) => [styles.actionBtn, styles.editBtn, pressed && styles.editBtnPressed]}
                   >
                      <Text style={styles.editText}>✎</Text>
+                  </Pressable>
+               )}
+               {onInfo && (
+                  <Pressable
+                     onPress={() => onInfo(info.item)}
+                     hitSlop={10}
+                     style={({ pressed }) => [styles.actionBtn, styles.infoBtn, pressed && styles.infoBtnPressed]}
+                  >
+                     {({ pressed }) => (
+                        <MaterialCommunityIcons
+                           name="information-outline"
+                           size={18}
+                           color={pressed ? COLORS.accent : COLORS.iconMuted}
+                        />
+                     )}
                   </Pressable>
                )}
                {onDelete && (

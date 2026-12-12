@@ -16,6 +16,8 @@ import {
    IDtoRepChange,
    IDtoWeekChange,
    IDtoWorkoutChange,
+   ILastRepsExerciseResult,
+   IDtoLastRepsExercise,
 } from "@/types";
 export class TrekerRepository {
    private db: SQLite.SQLiteDatabase;
@@ -97,6 +99,28 @@ export class TrekerRepository {
           WHERE e.workout_id = ?`,
          [workout_id],
       )) as IExerciseResult[];
+   }
+   async getRepsLastExercise(dto: IDtoLastRepsExercise) {
+      return await this.db.getAllAsync<ILastRepsExerciseResult>(
+         `
+         SELECT r.reps, r.weight
+         FROM rep AS r
+         WHERE r.exercise_id = (
+            SELECT e2.id
+            FROM workout AS work2
+            INNER JOIN week AS w ON w.id = work2.week_id
+            INNER JOIN exercise AS e2 ON e2.workout_id = work2.id
+            WHERE w.intensity = ?
+              AND work2.id <> ?
+              AND e2.exercise_catalog_id = ?
+              AND EXISTS (SELECT 1 FROM rep AS r2 WHERE r2.exercise_id = e2.id)
+            ORDER BY work2.dateWorkout DESC, e2.id DESC
+            LIMIT 1
+         )
+         ORDER BY r.time ASC
+         `,
+         [dto.intensity, dto.currentWorkoutId, dto.exerciseCatalogId],
+      );
    }
    async getAllRowsReps(exercise_id: number) {
       return (await this.db.getAllAsync("SELECT * FROM rep WHERE exercise_id = ?", [exercise_id])) as IRepResult[];

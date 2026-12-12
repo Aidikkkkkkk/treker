@@ -110,3 +110,9 @@ export interface IServiceError {
    message: string;
    error: string;
 }
+export interface IDtoLastRepsExercise {
+   intensity: "light" | "heavy";
+   exerciseCatalogId: number;
+   currentWorkoutId: number;
+}
+export type ILastRepsExerciseResult = { reps: number; weight: number };

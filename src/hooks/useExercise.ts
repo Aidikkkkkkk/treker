@@ -1,6 +1,13 @@
+import { useCallback } from "react";
 import { useTreker } from "@/context/TrekerContext";
 import { useCrud } from "@/hooks/global/useCrud";
-import { IDtoExercise, IDtoExerciseChange, IExerciseResult } from "@/types";
+import {
+   IDtoExercise,
+   IDtoExerciseChange,
+   IDtoLastRepsExercise,
+   IExerciseResult,
+   ILastRepsExerciseResult,
+} from "@/types";
 
 export function useExercise(workout_id: number) {
    const treker = useTreker();
@@ -20,6 +27,13 @@ export function useExercise(workout_id: number) {
       parentId: workout_id,
       entityName: "упражнения",
    });
+   const getLastExerciseReps = useCallback(
+      async (dto: IDtoLastRepsExercise): Promise<ILastRepsExerciseResult[]> => {
+         if (!treker) return [];
+         return await treker.getRepsLastExercise(dto);
+      },
+      [treker],
+   );
    return {
       exercises,
       deleteExercise,
@@ -28,5 +42,6 @@ export function useExercise(workout_id: number) {
       setShowCreate,
       loadExercises,
       changeExercise,
+      getLastExerciseReps,
    };
 }

@@ -10,6 +10,7 @@ import {
    IDtoRepChange,
    IDtoWeekChange,
    IDtoWorkoutChange,
+   IDtoLastRepsExercise,
 } from "@/types";
 import { ServiceError } from "./errorHandler";
 
@@ -28,6 +29,9 @@ export class TrekerService {
       }
       return date.toISOString();
    }
+   private validateIntensity(intensity: "light" | "heavy") {
+      return (intensity === "light" ? "light" : "heavy") as "light" | "heavy";
+   }
    private validateNumber(value: unknown): number {
       const num = Number(value);
       if (
@@ -44,7 +48,7 @@ export class TrekerService {
    }
 
    async createWeek(dto: IDtoWeek) {
-      const validatedIntensity = (dto.intensity === "light" ? "light" : "heavy") as "light" | "heavy";
+      const validatedIntensity = this.validateIntensity(dto.intensity);
       const validatedDto = {
          intensity: validatedIntensity,
       };
@@ -142,6 +146,18 @@ export class TrekerService {
          return await this.trekerRepository.getAllRowsReps(validatedId);
       } catch (error) {
          this.handleError("Не удалось получить список подходов", error);
+      }
+   }
+   async getRepsLastExercise(dto: IDtoLastRepsExercise) {
+      const validatedDto = {
+         intensity: this.validateIntensity(dto.intensity),
+         exerciseCatalogId: this.validateNumber(dto.exerciseCatalogId),
+         currentWorkoutId: this.validateNumber(dto.currentWorkoutId),
+      };
+      try {
+         return await this.trekerRepository.getRepsLastExercise(validatedDto);
+      } catch (error) {
+         this.handleError("Не удалось получить данные последнего упражнения", error);
       }
    }
    async getAllExerciseCatalog() {

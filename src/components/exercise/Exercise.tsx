@@ -1,24 +1,28 @@
+import { useState } from "react";
 import { View, Text } from "react-native";
 import { router } from "expo-router";
 import { useExercise } from "@/hooks/useExercise";
 import { useExerciseCatalog } from "@/hooks/useExerciseCatalog";
 import { useEntityModal } from "@/hooks/global/useEntityModal";
-import { IDtoExerciseChange } from "@/types";
+import { IDtoExerciseChange, IExerciseResult } from "@/types";
 import CustomBackButton from "../global/CustomBackButton";
 import CustomBottomBar from "../global/CustomBottomBar";
 import ListExercise from "./ListExercise";
 import ExerciseModal from "./ExerciseModal";
+import ExerciseHistoryModal from "./ExerciseHistoryModal";
 import { useStyles } from "@/context/ThemeContext";
 
 interface ExerciseProps {
    workout_id: number;
+   intensity: "light" | "heavy";
 }
 
-export default function Exercise({ workout_id }: ExerciseProps) {
+export default function Exercise({ workout_id, intensity }: ExerciseProps) {
    const { SCREEN_STYLES } = useStyles();
-   const { exercises, createExercise, changeExercise, deleteExercise } = useExercise(workout_id);
+   const { exercises, createExercise, changeExercise, deleteExercise, getLastExerciseReps } = useExercise(workout_id);
    const { exerciseCatalog, loadExerciseCatalog } = useExerciseCatalog();
    const modal = useEntityModal<IDtoExerciseChange>();
+   const [infoExercise, setInfoExercise] = useState<IExerciseResult | null>(null);
 
    function openCreate() {
       loadExerciseCatalog();
@@ -35,10 +39,24 @@ export default function Exercise({ workout_id }: ExerciseProps) {
             <CustomBackButton />
             <Text style={SCREEN_STYLES.title}>Упражнения</Text>
          </View>
-         <ListExercise items={exercises} onDelete={deleteExercise} onEdit={openEdit} />
+         <ListExercise
+            items={exercises}
+            onDelete={deleteExercise}
+            onEdit={openEdit}
+            onInfo={setInfoExercise}
+         />
          <CustomBottomBar
             secondary={{ title: "Каталог", onPress: () => router.push("./CatalogScreen") }}
             primary={{ title: "Выбрать упражнение", onPress: openCreate }}
+         />
+
+         <ExerciseHistoryModal
+            visible={infoExercise !== null}
+            exercise={infoExercise}
+            intensity={intensity}
+            currentWorkoutId={workout_id}
+            getLastRepsExercise={getLastExerciseReps}
+            onClose={() => setInfoExercise(null)}
          />
 
          {modal.editing ? (
