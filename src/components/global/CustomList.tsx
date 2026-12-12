@@ -9,6 +9,7 @@ type ListProps<T> = {
    onDelete?: (item: T) => void;
    onEdit?: (item: T) => void;
    onInfo?: (item: T) => void;
+   onChart?: (item: T) => void;
    onPress?: (item: T) => void;
    contentContainerStyle?: object;
 };
@@ -36,12 +37,14 @@ export default function CustomList<T>({
    onDelete,
    onEdit,
    onInfo,
+   onChart,
    onPress,
    contentContainerStyle,
 }: ListProps<T>) {
    const { COLORS } = useStyles();
-   const buttonsCount = (onDelete ? 1 : 0) + (onEdit ? 1 : 0) + (onInfo ? 1 : 0);
-   const infoBtnRight = 10 + (onDelete ? 36 : 0) + (onEdit ? 36 : 0);
+   const buttonsCount = (onDelete ? 1 : 0) + (onEdit ? 1 : 0) + (onChart ? 1 : 0) + (onInfo ? 1 : 0);
+   const chartBtnRight = 10 + (onDelete ? 36 : 0) + (onEdit ? 36 : 0);
+   const infoBtnRight = chartBtnRight + (onChart ? 36 : 0);
 
    const styles = StyleSheet.create({
       list: { flexGrow: 1, justifyContent: "flex-start", paddingTop: 12, paddingBottom: 12 },
@@ -73,9 +76,11 @@ export default function CustomList<T>({
       },
       deleteBtn: { right: 10 },
       editBtn: { right: onDelete ? 46 : 10 },
+      chartBtn: { right: chartBtnRight },
       infoBtn: { right: infoBtnRight },
       deleteBtnPressed: { backgroundColor: COLORS.dangerSoft },
       editBtnPressed: { backgroundColor: COLORS.border },
+      chartBtnPressed: { backgroundColor: COLORS.accentSoft },
       infoBtnPressed: { backgroundColor: COLORS.accentSoft },
       editText: { color: COLORS.iconMuted, fontSize: 14 },
    });
@@ -100,6 +105,21 @@ export default function CustomList<T>({
                      style={({ pressed }) => [styles.actionBtn, styles.editBtn, pressed && styles.editBtnPressed]}
                   >
                      <Text style={styles.editText}>✎</Text>
+                  </Pressable>
+               )}
+               {onChart && (
+                  <Pressable
+                     onPress={() => onChart(info.item)}
+                     hitSlop={10}
+                     style={({ pressed }) => [styles.actionBtn, styles.chartBtn, pressed && styles.chartBtnPressed]}
+                  >
+                     {({ pressed }) => (
+                        <MaterialCommunityIcons
+                           name="chart-line"
+                           size={17}
+                           color={pressed ? COLORS.accent : COLORS.iconMuted}
+                        />
+                     )}
                   </Pressable>
                )}
                {onInfo && (

@@ -7,9 +7,10 @@ interface ListExerciseCatalogProps {
    items: IExerciseCatalogResult[];
    onDelete: (item: IExerciseCatalogResult) => void;
    onEdit?: (item: IExerciseCatalogResult) => void;
+   onChart?: (item: IExerciseCatalogResult) => void;
 }
 
-export default function ListExerciseCatalog({ items, onDelete, onEdit }: ListExerciseCatalogProps) {
+export default function ListExerciseCatalog({ items, onDelete, onEdit, onChart }: ListExerciseCatalogProps) {
    const { LIST_ITEM_STYLES } = useStyles();
    function renderItem({ item }: { item: IExerciseCatalogResult }) {
       return (
@@ -25,6 +26,7 @@ export default function ListExerciseCatalog({ items, onDelete, onEdit }: ListExe
          renderItem={renderItem}
          onEdit={onEdit}
          onDelete={onDelete}
+         onChart={onChart}
       />
    );
 }

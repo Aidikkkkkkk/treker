@@ -36,6 +36,12 @@ export interface IExerciseCatalogUsage {
    reps: number;
 }
 
+export interface IExerciseWeightResult {
+   weight: number;
+   dateWorkout: string;
+   intensity: "light" | "heavy";
+}
+
 export interface IDtoWeek {
    intensity: "light" | "heavy";
 }

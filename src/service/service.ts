@@ -167,6 +167,17 @@ export class TrekerService {
          this.handleError("Не удалось получить каталог упражнений", error);
       }
    }
+   async getExerciseWeights(nameExercise: string) {
+      const validatedName = String(nameExercise ?? "").trim();
+      if (!validatedName) {
+         throw new ServiceError("Не указано название упражнения");
+      }
+      try {
+         return await this.trekerRepository.getExerciseWeights(validatedName);
+      } catch (error) {
+         this.handleError("Не удалось получить данные для графика", error);
+      }
+   }
    async getExerciseCatalogUsage(id: number) {
       const validatedId = this.validateNumber(id);
       try {

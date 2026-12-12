@@ -1,4 +1,5 @@
 import { Alert, View, Text } from "react-native";
+import { router } from "expo-router";
 import CustomCreateButton from "../global/CustomCreateButton";
 import CustomBackButton from "../global/CustomBackButton";
 import ListExerciseCatalog from "./ListExerciseCatalog";
@@ -55,7 +56,14 @@ export default function ExerciseCatalog() {
             <CustomBackButton />
             <Text style={SCREEN_STYLES.title}>Каталог упражнений</Text>
          </View>
-         <ListExerciseCatalog items={exerciseCatalog} onDelete={handleDelete} onEdit={modal.openEdit} />
+         <ListExerciseCatalog
+            items={exerciseCatalog}
+            onDelete={handleDelete}
+            onEdit={modal.openEdit}
+            onChart={(item) =>
+               router.push({ pathname: "./Shedule", params: { nameExercise: item.nameExercise } })
+            }
+         />
          <CustomCreateButton title="Добавить" onPress={modal.openCreate} />
 
          {modal.editing ? (

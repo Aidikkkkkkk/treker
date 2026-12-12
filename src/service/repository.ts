@@ -18,6 +18,7 @@ import {
    IDtoWorkoutChange,
    ILastRepsExerciseResult,
    IDtoLastRepsExercise,
+   IExerciseWeightResult,
 } from "@/types";
 export class TrekerRepository {
    private db: SQLite.SQLiteDatabase;
@@ -145,6 +146,24 @@ export class TrekerRepository {
          [id],
       );
       return usage ?? { exercises: 0, workouts: 0, reps: 0 };
+   }
+   async getExerciseWeights(nameExercise: string) {
+      return (await this.db.getAllAsync(
+         `SELECT
+            MAX(r.weight) AS weight,
+            work.dateWorkout AS dateWorkout,
+            w.intensity AS intensity
+          FROM rep AS r
+          INNER JOIN exercise AS e ON e.id = r.exercise_id
+          INNER JOIN workout AS work ON work.id = e.workout_id
+          INNER JOIN week AS w ON w.id = work.week_id
+          INNER JOIN exercise_catalog AS c ON c.id = e.exercise_catalog_id
+          WHERE c.nameExercise = ? COLLATE NOCASE
+            AND r.weight IS NOT NULL
+          GROUP BY work.id
+          ORDER BY work.dateWorkout ASC, work.id ASC`,
+         [nameExercise],
+      )) as IExerciseWeightResult[];
    }
    async deleteWeek(id: number) {
       return await this.db.runAsync("DELETE FROM week WHERE id = ?", [id]);
