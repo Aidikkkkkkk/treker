@@ -33,13 +33,13 @@ APK-файлы приложения **Treker**
       <img src="https://img.shields.io/badge/CPU-arm64--v8a-2ea44f?style=for-the-badge&logo=arm&logoColor=white" alt="arm64-v8a" /><br/>
       <strong>Treker (ARM 64-bit)</strong><br/>
       <sub>Смартфоны на базе 64-битной архитектуры процессора</sub><br/><br/>
-      <a href="https://github.com/Aidikkkkkkk/treker.git/releases/download/latest/treker-arm64-v8a.apk" download>Скачать Treker ARM-64</a>
+      <a href="https://github.com/Aidikkkkkkk/treker/releases/download/latest/treker-arm64-v8a.apk" download>Скачать Treker ARM-64</a>
     </td>
     <td align="center" width="25%">
       <img src="https://img.shields.io/badge/CPU-armeabi--v7a-0969da?style=for-the-badge&logo=arm&logoColor=white" alt="armeabi-v7a" /><br>
       <strong>Treker (ARM 32-bit)</strong><br/>
       <sub>Смартфоны на базе 32-битной архитектуры процессора</sub><br/><br/>
-      <a href="https://github.com/Aidikkkkkkk/treker.git/releases/download/latest/treker-armeabi-v7a.apk" download>Скачать Treker ARM-32</a>
+      <a href="https://github.com/Aidikkkkkkk/treker/releases/download/latest/treker-armeabi-v7a.apk" download>Скачать Treker ARM-32</a>
     </td>
   </tr>
 </table>
