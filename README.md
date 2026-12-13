@@ -6,6 +6,7 @@
 
 - Сохранение и загрузка полной информации о тренировках.
 - Возможность выбрать свою цветовую палитру интерфейса.
+- Просмотр графиков максимальных весов в каталоге упражнений
 
 ## Стек технологий
 
@@ -20,35 +21,25 @@
 
 ---
 
-## Готовые сборки (по архитектурам процессора)
+## Готовые сборки приложения
 
-APK-файлы приложения **Treker**, под 4 архитектуры процессора.
+# Для того, что-бы понять какое приложение устанавливать, установите программу **CPU-Z** вкладка **System** и посмотрите архитектуру процессора
+
+APK-файлы приложения **Treker**
 
 <table>
   <tr>
     <td align="center" width="25%">
       <img src="https://img.shields.io/badge/CPU-arm64--v8a-2ea44f?style=for-the-badge&logo=arm&logoColor=white" alt="arm64-v8a" /><br/>
       <strong>Treker (ARM 64-bit)</strong><br/>
-      <sub>Современные Android-смартфоны (большинство моделей с 2017 г.)</sub><br/><br/>
-      <img src="https://img.shields.io/badge/APK-Скоро-lightgrey?style=flat-square&logo=android&logoColor=white" alt="APK скоро" />
+      <sub>Смартфоны на базе 64-битной архитектуры процессора</sub><br/><br/>
+      <a href="/output/" download>Скачать Treker ARM-64</a>
     </td>
     <td align="center" width="25%">
-      <img src="https://img.shields.io/badge/CPU-armeabi--v7a-0969da?style=for-the-badge&logo=arm&logoColor=white" alt="armeabi-v7a" /><br/>
+      <img src="https://img.shields.io/badge/CPU-armeabi--v7a-0969da?style=for-the-badge&logo=arm&logoColor=white" alt="armeabi-v7a" /><br>
       <strong>Treker (ARM 32-bit)</strong><br/>
-      <sub>Старые или бюджетные 32-битные смартфоны</sub><br/><br/>
-      <img src="https://img.shields.io/badge/APK-Скоро-lightgrey?style=flat-square&logo=android&logoColor=white" alt="APK скоро" />
-    </td>
-    <td align="center" width="25%">
-      <img src="https://img.shields.io/badge/CPU-x86__64-bf8700?style=for-the-badge&logo=intel&logoColor=white" alt="x86_64" /><br/>
-      <strong>Treker (x86 64-bit)</strong><br/>
-      <sub>Android-эмуляторы на ПК и устройства на Intel / AMD 64-bit</sub><br/><br/>
-      <img src="https://img.shields.io/badge/APK-Скоро-lightgrey?style=flat-square&logo=android&logoColor=white" alt="APK скоро" />
-    </td>
-    <td align="center" width="25%">
-      <img src="https://img.shields.io/badge/CPU-x86-6e7681?style=for-the-badge&logo=intel&logoColor=white" alt="x86" /><br/>
-      <strong>Treker (x86 32-bit)</strong><br/>
-      <sub>Старые эмуляторы и планшеты на Intel / AMD 32-bit</sub><br/><br/>
-      <img src="https://img.shields.io/badge/APK-Скоро-lightgrey?style=flat-square&logo=android&logoColor=white" alt="APK скоро" />
+      <sub>Смартфоны на базе 32-битной архитектуры процессора</sub><br/><br/>
+      <a href="/output/" download>Скачать Treker ARM-32</a>
     </td>
   </tr>
 </table>
@@ -72,5 +63,5 @@ APK-файлы приложения **Treker**, под 4 архитектуры 
    ```bash
    npx expo start
    ```
-   - Отсканируйте QR-код в приложении **Expo Go** на смартфоне или нажмите `a` в терминале для запуска в Android-эмуляторе.
-   - Изменения в `*.ts` и `*.tsx` файлах применяются автоматически через Fast Refresh.
+   - Установите приложение **Expo Go** на смартфон, отсканируйте QR-код или нажмите `a` в терминале для запуска в Android-эмуляторе.
+4. **Для сборки приложения установите Anroid Studio или возьмите за основу Dockerfile в корне проекта**
