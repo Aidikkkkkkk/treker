@@ -1,0 +1,45 @@
+name: Build and Release APK
+
+on:
+   push:
+      branches:
+         - release
+
+permissions:
+   contents: write
+
+jobs:
+   build-and-release:
+      runs-on: ubuntu-latest
+      steps:
+         - name: Checkout repository
+           uses: actions/checkout@v7
+
+         - name: Build Docker image from Dockerfile
+           run: docker build -t expo-android .
+
+         - name: Build signed APKs inside Docker
+           env:
+              ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+              KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+              KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+              KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+           run: |
+              docker run --rm \
+                -v "${{ github.workspace }}:/project/app" \
+                -w /project/app \
+                -e ANDROID_KEYSTORE_BASE64 \
+                -e KEYSTORE_PASSWORD \
+                -e KEY_ALIAS \
+                -e KEY_PASSWORD \
+                expo-android \
+                bash scripts/ci-build.sh
+
+         - name: Upload and replace APKs on GitHub Release
+           uses: softprops/action-gh-release@v3
+           with:
+              tag_name: latest
+              name: Latest Release
+              files: |
+                 output/treker-arm64-v8a.apk
+                 output/treker-armeabi-v7a.apk
